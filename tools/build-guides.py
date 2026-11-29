@@ -23,7 +23,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
 OUT = ROOT / "guides" / "index.html"
-BASE_URL = "https://unnikrishnan-nambiar.github.io/uk_speaks.ai/"
+BASE_URL = "https://ukspeaks.in/"
 
 COPY_ICON = (
     '<svg class="icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" '

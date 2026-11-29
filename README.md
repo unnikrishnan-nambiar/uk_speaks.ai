@@ -39,7 +39,7 @@ tools/make-images.py       regenerates placeholder images (optional)
    - Copy a `.prompt` section for each prompt. Give each prompt's text a
      unique `id` (`prompt-1`, `prompt-2`, …) and set that card's button
      `data-copy-target` to the same id.
-3. Set `og:url` to `https://unnikrishnan-nambiar.github.io/uk_speaks.ai/g/<slug>/`.
+3. Set `og:url` to `https://ukspeaks.in/g/<slug>/`.
 4. Optional per-guide preview image:
    ```bash
    pip install pillow fonttools brotli
@@ -81,13 +81,13 @@ ones:
 They all use one string:
 
 ```
-https://unnikrishnan-nambiar.github.io/uk_speaks.ai/
+https://ukspeaks.in/
 ```
 
-To move to a custom domain, find and replace that string across the repo,
-e.g. with `https://ukspeaks.ai/`, including the trailing slash. Then add a
-`CNAME` file containing the bare domain and include `CNAME` in the
-`cp` line in `.github/workflows/deploy-pages.yml`.
+The live domain is `ukspeaks.in`: the `CNAME` file in the repo sets it, and
+the deploy workflow copies `CNAME` into `_site/`. To move to another domain,
+find and replace that string across the repo, including the trailing slash,
+and change the `CNAME` file to match.
 
 ## Deploy (GitHub Pages)
 
