@@ -89,6 +89,17 @@ the deploy workflow copies `CNAME` into `_site/`. To move to another domain,
 find and replace that string across the repo, including the trailing slash,
 and change the `CNAME` file to match.
 
+## Deploy (Cloudflare Pages, recommended)
+
+Cloudflare Pages hosts the site from this repo even when the repo is private.
+
+1. In Cloudflare: Workers & Pages → Create → Pages → Connect to Git, and pick this repo.
+2. Build settings: framework preset **None**, build command `bash build.sh`, output directory `_site`.
+3. Custom domains → add `ukspeaks.in` (and `www.ukspeaks.in`).
+4. Once ukspeaks.in loads from Cloudflare, turn GitHub Pages off and the repo can be made private.
+
+`build.sh` is the one build step for every host: it rebuilds the all-guides page and copies only the public files into `_site/`.
+
 ## Deploy (GitHub Pages)
 
 `.github/workflows/deploy-pages.yml` publishes on every push to `main`. It

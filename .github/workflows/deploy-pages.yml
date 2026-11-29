@@ -29,14 +29,8 @@ jobs:
         with:
           fetch-depth: 0   # full history: guides/ shows the date each guide was added
 
-      - name: Rebuild the all-guides page
-        run: python3 tools/build-guides.py
-
-      - name: Collect public files
-        run: |
-          mkdir _site
-          cp -R CNAME index.html 404.html .nojekyll favicon.svg favicon-32.png apple-touch-icon.png assets g which-ai claude-master guides _site/
-          rm -rf _site/g/_template
+      - name: Build the site
+        run: bash build.sh
 
       - uses: actions/configure-pages@v5
 
