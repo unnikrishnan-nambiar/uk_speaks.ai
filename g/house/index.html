@@ -1,0 +1,163 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex, nofollow">
+  <title>Turn your house plan into 3D with Claude — uk_speaks.ai</title>
+  <meta name="description" content="Turn a 2D floor plan or a napkin sketch into a walkable 3D house with Claude: furniture, tiles, wall colours, plus a walkthrough video.">
+  <meta name="theme-color" content="#0a0a0a">
+
+  <!-- Social previews need absolute URLs. BASE_URL = https://ukspeaks.in/ (see README). -->
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="uk_speaks.ai">
+  <meta property="og:title" content="Your house plan in 3D with Claude">
+  <meta property="og:description" content="2D plan or napkin sketch to a walkable 3D house, with furniture, tiles and a walkthrough video.">
+  <meta property="og:url" content="https://ukspeaks.in/g/house/">
+  <meta property="og:image" content="https://ukspeaks.in/assets/og/og-house.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Your house plan in 3D with Claude">
+  <meta name="twitter:description" content="2D plan or napkin sketch to a walkable 3D house, with furniture, tiles and a walkthrough video.">
+  <meta name="twitter:image" content="https://ukspeaks.in/assets/og/og-house.png">
+
+  <link rel="icon" href="../../favicon.svg" type="image/svg+xml">
+  <link rel="icon" href="../../favicon-32.png" type="image/png" sizes="32x32">
+  <link rel="apple-touch-icon" href="../../apple-touch-icon.png">
+
+  <link rel="preload" href="../../assets/fonts/plus-jakarta-sans-800.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="../../assets/css/site.css?v=25">
+  <script src="../../assets/js/copy.js?v=2" defer></script>
+</head>
+<body>
+  <main class="page guide">
+    <header class="topbar">
+      <a class="brand" href="../../">uk_speaks.ai</a>
+      <span class="label">Free guide</span>
+    </header>
+
+    <section class="card guide-intro quick">
+      <span class="label keyword">House</span>
+      <h1 class="guide-title">Your house plan in <span class="underline">3D.</span> With Claude.</h1>
+      <ol class="quick-steps">
+        <li><div>Take a photo of your floor plan<span>A printed plan, an architect's PDF, or a sketch on paper. Even a napkin works.</span></div></li>
+        <li><div>Open claude.ai and attach it<span>Start a new chat, attach the photo, paste Prompt 1 below.</span></div></li>
+        <li><div>Walk through your house<span>Claude builds a 3D house you can view from the top, the sides, and walk inside.</span></div></li>
+      </ol>
+      <p class="card-text"><a class="btn-primary" href="https://claude.ai/new" rel="noopener">Open Claude →</a></p>
+    </section>
+
+    <section class="prompt on-ink" aria-labelledby="p1-label">
+      <div class="prompt-head">
+        <h2 class="label" id="p1-label">Prompt 1 · Floor plan to 3D house</h2>
+        <button class="copy-btn" type="button" data-copy-target="p1"><svg class="icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="12" height="12" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h10"/></svg><span class="copy-label" aria-live="polite">Copy</span></button>
+      </div>
+      <p class="prompt-text prompt-text--paras" id="p1">I've attached my house floor plan. Build it as an interactive 3D house I can explore, as one HTML artifact using Three.js.<br>Read the plan carefully: room names, sizes in feet, walls, doors and windows. If a size isn't written, estimate it from the scale and tell me what you assumed. Walls 10 ft high, 9 inch outer walls, 4.5 inch inner walls.<br>Furniture in every room, sized realistically: living room sofa set, TV unit, coffee table; dining table with chairs; kitchen with L-shaped granite counter, sink, stove and fridge; bedrooms with cot, wardrobe and side tables; bathrooms with western toilet, washbasin and shower area.<br>Materials: 2x2 ft light vitrified tiles in living and dining, wooden-finish floor in bedrooms, anti-skid tiles in bathrooms, kitchen wall tiles above the counter, warm white wall paint.<br>Controls: buttons for Top view, Front, Back, Left and Right views; orbit with mouse or touch; a Walk mode with WASD keys and an on-screen joystick for phones; a button to show/hide the roof; room name labels.<br>Make it look clean and realistic with soft shadows and daylight.<br></p>
+    </section>
+
+    <section class="card step">
+      <span class="step-num" aria-hidden="true">01</span>
+      <h2 class="step-title">Don't have a plan yet? Start from your plot</h2>
+      <p class="card-text">Buying a plot, or already have one? Draw a rough plan on paper with the plot size, fill in the brackets in Prompt 2 and attach the photo. You'll see if the house you want fits <strong>before</strong> you buy the plot or pay an architect.</p>
+    </section>
+
+    <section class="prompt on-ink" aria-labelledby="p2-label">
+      <div class="prompt-head">
+        <h2 class="label" id="p2-label">Prompt 2 · Napkin sketch + plot size to 3D</h2>
+        <button class="copy-btn" type="button" data-copy-target="p2"><svg class="icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="12" height="12" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h10"/></svg><span class="copy-label" aria-live="polite">Copy</span></button>
+      </div>
+      <p class="prompt-text prompt-text--paras" id="p2">My plot is [length] ft x [width] ft, facing [direction]. I want: [number] bedrooms, [number] bathrooms, a living room, dining, kitchen, [car parking / sit-out / pooja room / work area].<br>I've attached a rough sketch on paper. First clean it up into a proper 2D floor plan that fits the plot, with room sizes in feet and a 3 ft setback on all sides. Show me the 2D plan and list any room that doesn't fit.<br>Then build it as an interactive 3D house (one HTML artifact, Three.js) with furniture, top/front/side view buttons, walk mode and room labels, so I can see if this house works on this plot.<br></p>
+    </section>
+
+    <section class="card step">
+      <span class="step-num" aria-hidden="true">02</span>
+      <h2 class="step-title">Choose your furniture</h2>
+      <p class="card-text">After the 3D house is ready, send this in the same chat. Change anything inside the <strong>[brackets]</strong> to what you want.</p>
+    </section>
+
+    <section class="prompt on-ink" aria-labelledby="p3-label">
+      <div class="prompt-head">
+        <h2 class="label" id="p3-label">Prompt 3 · Furniture for every room</h2>
+        <button class="copy-btn" type="button" data-copy-target="p3"><svg class="icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="12" height="12" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h10"/></svg><span class="copy-label" aria-live="polite">Copy</span></button>
+      </div>
+      <p class="prompt-text prompt-text--paras" id="p3">Update the 3D house with these furniture details:<br>Living room: [L-shaped grey fabric sofa, wooden TV unit on the long wall, rug, floor lamp]<br>Dining: [6-seater wooden table near the kitchen door]<br>Kitchen: [L-shaped counter, black granite top, white cabinets, chimney above the stove]<br>Master bedroom: [king-size cot, sliding wardrobe, study table near the window]<br>Bedroom 2: [queen-size cot, wardrobe]<br>Keep all sizes realistic and keep at least 3 ft walking space around furniture. Tell me if anything doesn't fit.<br></p>
+    </section>
+
+    <section class="card step">
+      <span class="step-num" aria-hidden="true">03</span>
+      <h2 class="step-title">Choose wall colours and tiles</h2>
+      <p class="card-text">Try different tiles and paint before you buy them. The material panel lets you switch between options inside the 3D house.</p>
+    </section>
+
+    <section class="prompt on-ink" aria-labelledby="p4-label">
+      <div class="prompt-head">
+        <h2 class="label" id="p4-label">Prompt 4 · Floor tiles, wall tiles and paint</h2>
+        <button class="copy-btn" type="button" data-copy-target="p4"><svg class="icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="12" height="12" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h10"/></svg><span class="copy-label" aria-live="polite">Copy</span></button>
+      </div>
+      <p class="prompt-text prompt-text--paras" id="p4">Update the walls and floors:<br>Living and dining floor: [2x4 ft glossy beige vitrified tiles]<br>Bedrooms: [wooden laminate, light oak]<br>Kitchen: [matte grey floor tiles, white subway tiles up to 2 ft above the counter]<br>Bathrooms: [anti-skid grey tiles, wall tiles up to 7 ft]<br>Wall paint: living [warm white], master bedroom [sage green accent wall behind the cot], bedroom 2 [light blue]<br>Add a material panel in the corner so I can switch between 3 tile and colour options for each room.<br></p>
+    </section>
+
+    <section class="prompt on-ink" aria-labelledby="p5-label">
+      <div class="prompt-head">
+        <h2 class="label" id="p5-label">Prompt 5 · Outside view (elevation)</h2>
+        <button class="copy-btn" type="button" data-copy-target="p5"><svg class="icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="12" height="12" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h10"/></svg><span class="copy-label" aria-live="polite">Copy</span></button>
+      </div>
+      <p class="prompt-text prompt-text--paras" id="p5">Build the outside of this house too: a front elevation with [Kerala-style sloped roof with clay tiles / modern flat roof with parapet], a sit-out with pillars, windows with wooden frames, a compound wall and gate, and a lawn.<br>Add a day/evening lighting toggle and a camera button that shows the front elevation from the gate.<br></p>
+    </section>
+
+    <section class="card step">
+      <span class="step-num" aria-hidden="true">04</span>
+      <h2 class="step-title">Make a walkthrough video (Claude only)</h2>
+      <ul class="card-text"><li>Send Prompt 6 in the same chat. Claude adds an Auto Tour that flies through every room.</li><li>Press Record to save it as a video. If the download doesn't work in the app, play the Auto Tour full screen and use your phone or laptop screen recorder.</li><li>Share it on WhatsApp with family before you talk to the architect.</li></ul>
+    </section>
+
+    <section class="prompt on-ink" aria-labelledby="p6-label">
+      <div class="prompt-head">
+        <h2 class="label" id="p6-label">Prompt 6 · Auto tour + record video</h2>
+        <button class="copy-btn" type="button" data-copy-target="p6"><svg class="icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="12" height="12" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h10"/></svg><span class="copy-label" aria-live="polite">Copy</span></button>
+      </div>
+      <p class="prompt-text prompt-text--paras" id="p6">Add an Auto Tour button to this 3D house: the camera starts outside at the gate, enters through the main door, walks slowly through every room in order (living, dining, kitchen, bedrooms, bathrooms), pauses 2 seconds in each room with the room name on screen, then rises up to a top view.<br>Make the movement smooth like a real walkthrough video, at a vertical 9:16 size for Instagram.<br>Also add a Record button that records the Auto Tour as a video file I can download (use the canvas and MediaRecorder). If downloading isn't possible here, tell me and I'll screen-record it.<br></p>
+    </section>
+
+    <section class="card step">
+      <span class="step-num" aria-hidden="true">05</span>
+      <h2 class="step-title">Make it look real (Higgsfield + Seedance)</h2>
+      <p class="card-text">For a photo-realistic walkthrough, connect Higgsfield to Claude. Higgsfield makes the realistic rooms and Seedance turns them into video.</p><ol class="card-text"><li>Make a Higgsfield account at <strong>higgsfield.ai</strong>. New accounts get some free credits; after that it's paid.</li><li>In Claude, go to <strong>Customize → Connectors → Add custom connector</strong>.</li><li>Name it <strong>Higgsfield</strong>, paste <strong>https://mcp.higgsfield.ai</strong>, click Add, then <strong>Connect</strong> and sign in to Higgsfield.</li><li>In the chat with your 3D house, click <strong>+</strong> → Connectors and make sure Higgsfield is on, then send Prompt 7.</li></ol>
+    </section>
+
+    <section class="prompt on-ink" aria-labelledby="p7-label">
+      <div class="prompt-head">
+        <h2 class="label" id="p7-label">Prompt 7 · Realistic walkthrough with Higgsfield + Seedance</h2>
+        <button class="copy-btn" type="button" data-copy-target="p7"><svg class="icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="12" height="12" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h10"/></svg><span class="copy-label" aria-live="polite">Copy</span></button>
+      </div>
+      <p class="prompt-text prompt-text--paras" id="p7">Use Higgsfield to turn my 3D house into a realistic walkthrough video.<br>First, from the 3D model, take one screenshot per room from eye level: living, dining, kitchen, master bedroom.<br>Use the SAME materials in every prompt: [light oak floor, warm white walls, beige sofa, black granite counter, soft daylight from the windows], so every room looks like one house.<br>Make a realistic photo of each room with Higgsfield, then make a 5-second walkthrough clip of each with Seedance, where the camera moves slowly forward through the doorway.<br>Show me each clip before making the next one, and tell me how many credits each step uses.<br></p>
+    </section>
+
+    <section class="card step">
+      <span class="step-num" aria-hidden="true">06</span>
+      <h2 class="step-title">Tips for the best result</h2>
+      <ul class="card-text"><li>Use a clear, straight photo of the plan in good light. Room names and sizes should be readable.</li><li>If a wall or door is wrong, just tell Claude: "The kitchen door is on the left wall, not the right."</li><li>Keep all changes in the <strong>same chat</strong> so Claude edits the same house.</li><li>Ask "make it look more realistic" or "add plants and curtains" anytime.</li></ul>
+    </section>
+
+    <section class="card" aria-labelledby="lim-label">
+      <h2 class="label" id="lim-label">Points to be noted</h2>
+      <ul class="card-text">
+        <li>The 3D house is for <strong>imagining and discussing</strong>, not for construction. Get final drawings, structure and approvals from a licensed architect or engineer.</li>
+        <li>Prompts 1–6 work on Claude's free plan, but big houses with many changes can hit the free message limit. Wait for it to reset or start a new chat with your latest version.</li>
+        <li>The Claude free plan allows <strong>one</strong> custom connector, so Higgsfield will use that slot.</li>
+        <li>Higgsfield uses credits. Check the credit cost before each video, and don't share personal documents with plan photos.</li>
+      </ul>
+    </section>
+
+    <footer class="closer on-ink">
+      <h2 class="closer-title">Liked this?<br>Next one drops this week.</h2>
+      <a class="btn-primary" href="https://www.instagram.com/uk_speaks.ai/">
+        <svg class="icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="0.8"/></svg>
+        Follow @uk_speaks.ai
+      </a>
+      <p class="closer-note"><a href="../../">Visit the uk_speaks.ai website →</a></p>
+    </footer>
+  </main>
+</body>
+</html>
