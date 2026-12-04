@@ -43,7 +43,7 @@
       <ol class="quick-steps">
         <li><div>Install OpenJarvis<span>Made at Stanford. One command or a desktop app, about 3 minutes on good internet.</span></div></li>
         <li><div>Connect Gmail and Calendar<span>One Google sign-in covers Gmail, Calendar and Tasks.</span></div></li>
-        <li><div>Get your morning briefing<span>JARVIS reads your mail, meetings and news out loud. Add Handy to talk to it.</span></div></li>
+        <li><div>Get your morning briefing<span>JARVIS writes your mail, meetings and news, and your computer's free voice reads it out. Add Handy to talk to it.</span></div></li>
       </ol>
       <p class="card-text"><a class="btn-primary" href="https://github.com/open-jarvis/OpenJarvis" rel="noopener">Open OpenJarvis on GitHub →</a></p>
     </section>
@@ -100,28 +100,36 @@ jarvis init --preset morning-digest-minimal --force</p>
     </section>
     <section class="card step">
       <span class="step-num" aria-hidden="true">05</span>
-      <h2 class="step-title">Pick JARVIS's voice</h2>
-      <p class="card-text">The briefing is spoken by a text-to-speech service. Pick one:</p><ul class="card-text"><li><strong>Cartesia</strong> (recommended by OpenJarvis), <strong>OpenAI</strong> or <strong>ElevenLabs</strong>: add your API key from that service (Command 5 shows the Cartesia one).</li><li><strong>Kokoro</strong>: a voice that runs on your own computer, so nothing goes to the cloud. Needs a little more setup; see the OpenJarvis morning digest guide.</li></ul><p class="card-text">On Windows, also run <strong>pip install "openjarvis[speech]"</strong> for audio playback.</p>
+      <h2 class="step-title">Hear your briefing, free</h2>
+      <p class="card-text">OpenJarvis's built-in voices (Cartesia, OpenAI, ElevenLabs) need an <strong>API key</strong>, and they can cost money. You don't need them. Your computer already has a free voice built in. Run the command for your computer: JARVIS writes the briefing, and your computer reads it out loud.</p>
     </section>
     <section class="prompt on-ink" aria-labelledby="c5-label">
       <div class="prompt-head">
-        <h2 class="label" id="c5-label">Command 5 · Voice key (Cartesia example)</h2>
+        <h2 class="label" id="c5-label">Command 5 · Mac (free voice)</h2>
         <button class="copy-btn" type="button" data-copy-target="c5"><svg class="icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="12" height="12" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h10"/></svg><span class="copy-label" aria-live="polite">Copy</span></button>
       </div>
-      <p class="prompt-text prompt-text--paras" id="c5">export CARTESIA_API_KEY="paste-your-key-here"</p>
+      <p class="prompt-text prompt-text--paras" id="c5">jarvis digest --fresh --text-only | say</p>
+    </section>
+    <section class="prompt on-ink" aria-labelledby="c5w-label">
+      <div class="prompt-head">
+        <h2 class="label" id="c5w-label">Command 5 · Windows (free voice, PowerShell)</h2>
+        <button class="copy-btn" type="button" data-copy-target="c5w"><svg class="icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="12" height="12" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h10"/></svg><span class="copy-label" aria-live="polite">Copy</span></button>
+      </div>
+      <p class="prompt-text prompt-text--paras" id="c5w">Add-Type -AssemblyName System.Speech
+(New-Object System.Speech.Synthesis.SpeechSynthesizer).Speak((jarvis digest --fresh --text-only | Out-String))</p>
+    </section>
+    <section class="prompt on-ink" aria-labelledby="c5l-label">
+      <div class="prompt-head">
+        <h2 class="label" id="c5l-label">Command 5 · Linux (free voice)</h2>
+        <button class="copy-btn" type="button" data-copy-target="c5l"><svg class="icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="12" height="12" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h10"/></svg><span class="copy-label" aria-live="polite">Copy</span></button>
+      </div>
+      <p class="prompt-text prompt-text--paras" id="c5l">sudo apt install espeak-ng
+jarvis digest --fresh --text-only | espeak-ng</p>
     </section>
     <section class="card step">
       <span class="step-num" aria-hidden="true">06</span>
-      <h2 class="step-title">Hear your briefing, every morning</h2>
-      <p class="card-text">Command 6 makes today's briefing and plays it. The second line schedules it for 6 AM every day, so it's ready when you're back from your run.</p>
-    </section>
-    <section class="prompt on-ink" aria-labelledby="c6-label">
-      <div class="prompt-head">
-        <h2 class="label" id="c6-label">Command 6 · Play now + schedule daily</h2>
-        <button class="copy-btn" type="button" data-copy-target="c6"><svg class="icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="12" height="12" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h10"/></svg><span class="copy-label" aria-live="polite">Copy</span></button>
-      </div>
-      <p class="prompt-text prompt-text--paras" id="c6">jarvis digest --fresh
-jarvis digest --schedule "0 6 * * *"</p>
+      <h2 class="step-title">Want a JARVIS-style voice? (optional)</h2>
+      <ul class="card-text"><li><strong>Free, on your computer:</strong> OpenJarvis also supports <strong>Kokoro</strong>, a natural-sounding voice that runs locally. It needs a bit more setup; follow the <a href="https://open-jarvis.github.io/OpenJarvis/user-guide/morning-digest/" rel="noopener">morning digest guide</a>, or paste the "Stuck?" prompt below into Claude.</li><li><strong>Paid, in the cloud:</strong> Cartesia, OpenAI or ElevenLabs. You add their API key and they may charge you after any free credits. They also receive your briefing text.</li><li>Want it every morning? Ask Claude with the "Stuck?" prompt to set up a daily schedule for your free voice command.</li></ul>
     </section>
     <section class="card step">
       <span class="step-num" aria-hidden="true">07</span>
@@ -144,9 +152,9 @@ Here is the error or screen I'm stuck on: [paste the error or describe the scree
     <section class="card" aria-labelledby="lim-label">
       <h2 class="label" id="lim-label">Points to be noted</h2>
       <ul class="card-text">
-        <li>JARVIS's AI runs <strong>on your computer by default</strong> (through Ollama). But a cloud voice (Cartesia, OpenAI, ElevenLabs) receives the briefing text, which can include your mail and meeting details. For fully private, use Kokoro or <strong>jarvis digest --text-only</strong>.</li>
+        <li>JARVIS's AI runs <strong>on your computer</strong> (through Ollama), and the free voice in step 5 is your computer's own, so the briefing stays on your machine. Gmail and Calendar data comes in from Google when you connect them.</li>
         <li>The JARVIS voice in my reel was a <strong>sample</strong> to show the idea. Your briefing will sound like the voice you pick.</li>
-        <li>OpenJarvis and Handy are free. Cloud voice services may charge after their free usage.</li>
+        <li>Everything in steps 1–5 and Handy is <strong>free</strong>. Only the optional cloud voices need an API key and can cost money.</li>
         <li>The AI model is a big download and runs better on a newer laptop with more memory.</li>
         <li>Google sign-in tokens expire after about an hour and refresh by themselves the next time JARVIS uses them.</li>
         <li>Never share your client secret or API keys with anyone.</li>
