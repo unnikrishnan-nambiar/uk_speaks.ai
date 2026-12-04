@@ -1,0 +1,173 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex, nofollow">
+  <title>Build your own JARVIS with OpenJarvis — uk_speaks.ai</title>
+  <meta name="description" content="Set up OpenJarvis from Stanford: one-click install, a spoken morning briefing from Gmail and Calendar, skills, and voice typing with Handy.">
+  <meta name="theme-color" content="#0a0a0a">
+
+  <!-- Social previews need absolute URLs. BASE_URL = https://ukspeaks.in/ (see README). -->
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="uk_speaks.ai">
+  <meta property="og:title" content="Build your own JARVIS">
+  <meta property="og:description" content="OpenJarvis from Stanford: install, morning briefing, skills and voice with Handy.">
+  <meta property="og:url" content="https://ukspeaks.in/g/ironman/">
+  <meta property="og:image" content="https://ukspeaks.in/assets/og/og-ironman.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Build your own JARVIS">
+  <meta name="twitter:description" content="OpenJarvis from Stanford: install, morning briefing, skills and voice with Handy.">
+  <meta name="twitter:image" content="https://ukspeaks.in/assets/og/og-ironman.png">
+
+  <link rel="icon" href="../../favicon.svg" type="image/svg+xml">
+  <link rel="icon" href="../../favicon-32.png" type="image/png" sizes="32x32">
+  <link rel="apple-touch-icon" href="../../apple-touch-icon.png">
+
+  <link rel="preload" href="../../assets/fonts/plus-jakarta-sans-800.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="../../assets/css/site.css?v=25">
+  <script src="../../assets/js/copy.js?v=2" defer></script>
+</head>
+<body>
+  <main class="page guide">
+    <header class="topbar">
+      <a class="brand" href="../../">uk_speaks.ai</a>
+      <span class="label">Free guide</span>
+    </header>
+
+    <section class="card guide-intro quick">
+      <span class="label keyword">Iron Man</span>
+      <h1 class="guide-title">Build your own <span class="underline">JARVIS.</span> Free.</h1>
+      <ol class="quick-steps">
+        <li><div>Install OpenJarvis<span>Made at Stanford. One command or a desktop app, about 3 minutes on good internet.</span></div></li>
+        <li><div>Connect Gmail and Calendar<span>One Google sign-in covers Gmail, Calendar and Tasks.</span></div></li>
+        <li><div>Get your morning briefing<span>JARVIS reads your mail, meetings and news out loud. Add Handy to talk to it.</span></div></li>
+      </ol>
+      <p class="card-text"><a class="btn-primary" href="https://github.com/open-jarvis/OpenJarvis" rel="noopener">Open OpenJarvis on GitHub →</a></p>
+    </section>
+
+    <section class="card step">
+      <span class="step-num" aria-hidden="true">01</span>
+      <h2 class="step-title">Install OpenJarvis</h2>
+      <p class="card-text">Pick one way. The installer sets up everything it needs (Python, Ollama and a starter AI model) on your computer.</p><ul class="card-text"><li><strong>Easiest:</strong> download the desktop app (<strong>.dmg</strong> for Mac, <strong>.exe</strong> for Windows) from the <a href="https://github.com/open-jarvis/OpenJarvis/releases/latest" rel="noopener">latest release</a>.</li><li><strong>Mac / Linux:</strong> open Terminal and paste Command 1.</li><li><strong>Windows:</strong> open PowerShell and paste Command 2.</li></ul>
+    </section>
+    <section class="prompt on-ink" aria-labelledby="c1-label">
+      <div class="prompt-head">
+        <h2 class="label" id="c1-label">Command 1 · Mac / Linux install</h2>
+        <button class="copy-btn" type="button" data-copy-target="c1"><svg class="icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="12" height="12" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h10"/></svg><span class="copy-label" aria-live="polite">Copy</span></button>
+      </div>
+      <p class="prompt-text prompt-text--paras" id="c1">curl -fsSL https://open-jarvis.github.io/OpenJarvis/install.sh | bash</p>
+    </section>
+    <section class="prompt on-ink" aria-labelledby="c2-label">
+      <div class="prompt-head">
+        <h2 class="label" id="c2-label">Command 2 · Windows install (PowerShell)</h2>
+        <button class="copy-btn" type="button" data-copy-target="c2"><svg class="icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="12" height="12" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h10"/></svg><span class="copy-label" aria-live="polite">Copy</span></button>
+      </div>
+      <p class="prompt-text prompt-text--paras" id="c2">irm https://open-jarvis.github.io/OpenJarvis/install.ps1 | iex</p>
+    </section>
+    <section class="card step">
+      <span class="step-num" aria-hidden="true">02</span>
+      <h2 class="step-title">Say hello to JARVIS</h2>
+      <p class="card-text">After the install, type <strong>jarvis</strong> in the terminal and press Enter. You can chat with it right away. It runs on the AI model on your own computer.</p>
+    </section>
+    <section class="card step">
+      <span class="step-num" aria-hidden="true">03</span>
+      <h2 class="step-title">Turn on the morning briefing</h2>
+      <p class="card-text">Switch JARVIS to the morning briefing setup. Use the Mac line on a Mac, the Linux line on Linux, and the minimal line on Windows.</p>
+    </section>
+    <section class="prompt on-ink" aria-labelledby="c3-label">
+      <div class="prompt-head">
+        <h2 class="label" id="c3-label">Command 3 · Morning briefing setup</h2>
+        <button class="copy-btn" type="button" data-copy-target="c3"><svg class="icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="12" height="12" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h10"/></svg><span class="copy-label" aria-live="polite">Copy</span></button>
+      </div>
+      <p class="prompt-text prompt-text--paras" id="c3">jarvis init --preset morning-digest-mac --force
+jarvis init --preset morning-digest-linux --force
+jarvis init --preset morning-digest-minimal --force</p>
+    </section>
+    <section class="card step">
+      <span class="step-num" aria-hidden="true">04</span>
+      <h2 class="step-title">Connect Gmail and Calendar</h2>
+      <p class="card-text">Run Command 4. JARVIS asks for a Google <strong>client ID and secret</strong>, then opens your browser to sign in. Here is how to get them (Google's screens can look slightly different):</p><ol class="card-text"><li>Go to <strong>console.cloud.google.com</strong> and create a new project.</li><li>Under <strong>APIs &amp; Services → Library</strong>, turn on the <strong>Gmail API</strong> and <strong>Google Calendar API</strong>.</li><li>Under <strong>OAuth consent screen</strong>, choose External and add your own email as a test user.</li><li>Under <strong>Credentials → Create credentials → OAuth client ID</strong>, pick <strong>Desktop app</strong>.</li><li>Copy the Client ID and Client secret. When JARVIS asks, paste them as <strong>client_id:client_secret</strong>.</li></ol>
+    </section>
+    <section class="prompt on-ink" aria-labelledby="c4-label">
+      <div class="prompt-head">
+        <h2 class="label" id="c4-label">Command 4 · Connect Google (Gmail, Calendar, Tasks)</h2>
+        <button class="copy-btn" type="button" data-copy-target="c4"><svg class="icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="12" height="12" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h10"/></svg><span class="copy-label" aria-live="polite">Copy</span></button>
+      </div>
+      <p class="prompt-text prompt-text--paras" id="c4">jarvis connect gdrive</p>
+    </section>
+    <section class="card step">
+      <span class="step-num" aria-hidden="true">05</span>
+      <h2 class="step-title">Pick JARVIS's voice</h2>
+      <p class="card-text">The briefing is spoken by a text-to-speech service. Pick one:</p><ul class="card-text"><li><strong>Cartesia</strong> (recommended by OpenJarvis), <strong>OpenAI</strong> or <strong>ElevenLabs</strong>: add your API key from that service (Command 5 shows the Cartesia one).</li><li><strong>Kokoro</strong>: a voice that runs on your own computer, so nothing goes to the cloud. Needs a little more setup; see the OpenJarvis morning digest guide.</li></ul><p class="card-text">On Windows, also run <strong>pip install "openjarvis[speech]"</strong> for audio playback.</p>
+    </section>
+    <section class="prompt on-ink" aria-labelledby="c5-label">
+      <div class="prompt-head">
+        <h2 class="label" id="c5-label">Command 5 · Voice key (Cartesia example)</h2>
+        <button class="copy-btn" type="button" data-copy-target="c5"><svg class="icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="12" height="12" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h10"/></svg><span class="copy-label" aria-live="polite">Copy</span></button>
+      </div>
+      <p class="prompt-text prompt-text--paras" id="c5">export CARTESIA_API_KEY="paste-your-key-here"</p>
+    </section>
+    <section class="card step">
+      <span class="step-num" aria-hidden="true">06</span>
+      <h2 class="step-title">Hear your briefing, every morning</h2>
+      <p class="card-text">Command 6 makes today's briefing and plays it. The second line schedules it for 6 AM every day, so it's ready when you're back from your run.</p>
+    </section>
+    <section class="prompt on-ink" aria-labelledby="c6-label">
+      <div class="prompt-head">
+        <h2 class="label" id="c6-label">Command 6 · Play now + schedule daily</h2>
+        <button class="copy-btn" type="button" data-copy-target="c6"><svg class="icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="12" height="12" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h10"/></svg><span class="copy-label" aria-live="polite">Copy</span></button>
+      </div>
+      <p class="prompt-text prompt-text--paras" id="c6">jarvis digest --fresh
+jarvis digest --schedule "0 6 * * *"</p>
+    </section>
+    <section class="card step">
+      <span class="step-num" aria-hidden="true">07</span>
+      <h2 class="step-title">Add new powers (skills)</h2>
+      <p class="card-text">Like Tony adding upgrades to the suit. OpenJarvis can import skills from the community: about <strong>13,000+</strong> from OpenClaw and about 150 from Hermes Agent. Browse and install them using the <a href="https://open-jarvis.github.io/OpenJarvis/user-guide/skills/" rel="noopener">OpenJarvis skills guide</a>.</p>
+    </section>
+    <section class="card step">
+      <span class="step-num" aria-hidden="true">08</span>
+      <h2 class="step-title">Talk to JARVIS with Handy</h2>
+      <p class="card-text">OpenJarvis doesn't listen to your voice on its own. <strong>Handy</strong> fixes that: a free, open-source app that types what you say into any app, and it runs offline.</p><ol class="card-text"><li>Download it from <strong>handy.computer</strong> (Mac, Windows, Linux).</li><li>Pick the recommended speech model (<strong>Parakeet</strong>).</li><li>Click into the JARVIS window, hold the Handy shortcut, talk, let go. Your words appear and you press Enter.</li></ol>
+    </section>
+    <section class="prompt on-ink" aria-labelledby="c7-label">
+      <div class="prompt-head">
+        <h2 class="label" id="c7-label">Stuck? Paste this into Claude or ChatGPT</h2>
+        <button class="copy-btn" type="button" data-copy-target="c7"><svg class="icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="12" height="12" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h10"/></svg><span class="copy-label" aria-live="polite">Copy</span></button>
+      </div>
+      <p class="prompt-text prompt-text--paras" id="c7">I'm installing OpenJarvis (github.com/open-jarvis/OpenJarvis) on my [Mac / Windows / Linux] computer. I'm not technical. Walk me through it one step at a time and wait for me to reply after each step.
+Here is the error or screen I'm stuck on: [paste the error or describe the screen]</p>
+    </section>
+    <section class="card" aria-labelledby="lim-label">
+      <h2 class="label" id="lim-label">Points to be noted</h2>
+      <ul class="card-text">
+        <li>JARVIS's AI runs <strong>on your computer by default</strong> (through Ollama). But a cloud voice (Cartesia, OpenAI, ElevenLabs) receives the briefing text, which can include your mail and meeting details. For fully private, use Kokoro or <strong>jarvis digest --text-only</strong>.</li>
+        <li>The JARVIS voice in my reel was a <strong>sample</strong> to show the idea. Your briefing will sound like the voice you pick.</li>
+        <li>OpenJarvis and Handy are free. Cloud voice services may charge after their free usage.</li>
+        <li>The AI model is a big download and runs better on a newer laptop with more memory.</li>
+        <li>Google sign-in tokens expire after about an hour and refresh by themselves the next time JARVIS uses them.</li>
+        <li>Never share your client secret or API keys with anyone.</li>
+      </ul>
+    </section>
+    <section class="card" aria-labelledby="src-label">
+      <h2 class="label" id="src-label">Sources</h2>
+      <ul class="card-text">
+        <li><a href="https://github.com/open-jarvis/OpenJarvis" rel="noopener">OpenJarvis on GitHub</a> (Stanford Hazy Research + Scaling Intelligence Lab)</li>
+        <li><a href="https://open-jarvis.github.io/OpenJarvis/user-guide/morning-digest/" rel="noopener">OpenJarvis morning digest guide</a></li>
+        <li><a href="https://github.com/cjpais/Handy" rel="noopener">Handy on GitHub</a></li>
+      </ul>
+    </section>
+    <footer class="closer on-ink">
+      <h2 class="closer-title">Liked this?<br>Next one drops this week.</h2>
+      <a class="btn-primary" href="https://www.instagram.com/uk_speaks.ai/">
+        <svg class="icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="0.8"/></svg>
+        Follow @uk_speaks.ai
+      </a>
+      <p class="closer-note"><a href="../../">Visit the uk_speaks.ai website →</a></p>
+    </footer>
+  </main>
+</body>
+</html>
