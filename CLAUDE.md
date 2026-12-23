@@ -10,7 +10,7 @@ The mockups in `design/` show the first, black & white version. They are history
 ## Hard constraints
 - Plain static HTML/CSS. No frameworks, no build step, no npm. Hosted on **GitHub Pages**.
 - **Mobile-first**: ~95% of traffic is phones, mostly inside Instagram's in-app browser. Design at 390px wide, then let it breathe up to a ~480px centered column. Exception: from 900px the **home page** becomes two columns of windows, like an old computer desktop, so wide screens don't look empty; guides stay single-column everywhere (680px wide from 720px screens).
-- Fast on 4G: total home page weight under ~150KB. Little JS: `theme.js` (colour button, folding windows), the boat game on tap, the official Buy Me a Coffee button script (yellow button, approved by the owner), and the owner's Ferry embed script (`api.ferry.ryxai.in/static/embed.js`) on every page. Guides get one tiny script for copy buttons.
+- Fast on 4G: total home page weight under ~150KB. Little JS: `theme.js` (colour button, folding windows), the boat game on tap, `stats.js` + `count.js` (anonymous visit and tap counts, home page only, no cookies), the official Buy Me a Coffee button script (yellow button, approved by the owner), and the owner's Ferry embed script (`api.ferry.ryxai.in/static/embed.js`) on every page. Guides get one tiny script for copy buttons.
 - **Relative links only** for internal links and assets. The site must work at `username.github.io/repo/` today and on a custom domain later.
 - No mention of the hidden DM guides (`g/`) anywhere public. Exception: the public guide `which-ai/` is linked from the home page as a card.
 
@@ -32,6 +32,8 @@ The owner replaced the old black & white notebook look. `site.css` is the base; 
 5. Instagram and LinkedIn buttons.
 6. "More about me" (folded): Who am I, Why, How.
 7. Buy Me a Coffee, personal Instagram link, copyright, houseboat and boat game.
+
+When you add, rename or remove something on the home page, update the list in `assets/js/stats.js` and `NAMES` in `tools/home-stats.py` to match.
 
 ## Guide template (`g/_template/index.html`)
 Each guide lives at `g/<slug>/index.html` (e.g. `g/reply-prompt/`). Copy the template folder to make a new one. Structure:

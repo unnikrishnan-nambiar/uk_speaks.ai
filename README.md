@@ -25,6 +25,8 @@ assets/js/copy.js          copy buttons, guides only
 assets/css/retro.css       the look: retro windows, three colour schemes
 assets/js/theme.js         Change colour button, folding windows
 assets/js/game.js          boat game, loaded when someone taps Play
+assets/js/stats.js         counts home page visits and taps (GoatCounter)
+assets/js/count.js         GoatCounter's own script, unchanged
 assets/fonts/              Inter Tight + Pixelify Sans, subset WOFF2
 assets/img/retro/          houseboat pixel art
 assets/img/photo.webp|jpg  home photo
@@ -140,3 +142,14 @@ Elsewhere it falls back to selecting the text.
   under ~300KB).
 - **Copyright year** in the home footer is static text. Update it each
   January.
+
+## Home page numbers
+
+`assets/js/stats.js` counts home page visits, which parts people see and what
+they tap. It uses no cookies and sends to a free GoatCounter account. It stays
+off while `data-code=""` in `index.html` is empty; put the account code there
+(the `name` in `name.goatcounter.com`) to switch it on.
+
+- Report: `python3 tools/home-stats.py` (add `--days 30` for a month).
+- Leave your own visits out: open `https://ukspeaks.in/#toggle-goatcounter` once
+  on each of your devices.
