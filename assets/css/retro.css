@@ -225,3 +225,11 @@ body > .scene { flex: none; width: 100%; margin-top: auto; }
 .guide, .home { padding-bottom: 14px; }
 main { overflow-wrap: break-word; } .rules li, .card-text { overflow-wrap: anywhere; }
 .home { width: 100%; }
+/* Claude Master: list of reels, each row one big tap area. */
+.reel-list { list-style: none; margin: -16px -16px -18px; padding: 0; }
+.reel-list li + li { border-top: 3px solid var(--ink); }
+.reel-list a { display: grid; gap: 3px; padding: 13px 16px; color: var(--ink); text-decoration: none; font-size: 16.5px; line-height: 1.4; }
+.reel-list strong { font-size: 18.5px; line-height: 1.25; }
+.reel-list small { font-size: 14.5px; }
+.reel-list a:hover, .reel-list a:focus-visible { background: var(--soft); }
+@media (max-width: 350px) { .closer .social { gap: 10px; } .closer .social .btn { min-width: 0; padding: 0 6px; gap: 6px; font-size: 16px; } }
