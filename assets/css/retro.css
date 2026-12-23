@@ -243,13 +243,13 @@ main { overflow-wrap: break-word; } .rules li, .card-text { overflow-wrap: anywh
 .reel-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 3px; margin: 2px -16px 0; padding: 3px 0; list-style: none; background: var(--ink); }
 .reel-grid a { position: relative; display: block; overflow: hidden; color: #170a33; text-decoration: none; }
 .reel-grid img { display: block; width: 100%; height: auto; aspect-ratio: 9 / 16; object-fit: cover; }
-.reel-grid strong { position: absolute; inset: 9px 7px auto 8px; font-size: clamp(13.5px, 4.1vw, 17px); line-height: 1.12; font-weight: 800; letter-spacing: -0.02em; }
 .views { position: absolute; left: 6px; bottom: 6px; display: flex; align-items: center; gap: 5px; padding: 4px 7px; background: #170a33; color: #fff; font-weight: 800; font-size: 14.5px; line-height: 1.1; }
-.reel-grid a:hover strong, .reel-grid a:focus-visible strong { text-decoration: underline; text-decoration-thickness: 2px; }
 .reel-grid a:focus-visible { outline: 3px solid #fff; outline-offset: -5px; }
 .ig-note { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin: 0 0 -8px; font-size: 16.5px; }
 .ig-note a { display: flex; align-items: center; min-height: 44px; color: var(--ink); font-weight: 800; text-underline-offset: 4px; } .ig-note small { font-size: 14px; }
-@media (min-width: 900px) { .win.reels { grid-column: 2; grid-row: 1 / span 3; } .hello { grid-row: 1; } .win.two, .win.three, .more { grid-column: 1; } .win.reels .bar h2 { font-size: 19px; } .reel-grid strong { font-size: 18px; } }
+@media (min-width: 900px) { .win.reels { grid-column: 2; grid-row: 1 / span 3; } .hello { grid-row: 1; } .win.two, .win.three, .more { grid-column: 1; } .win.reels .bar h2 { font-size: 19px; } }
 .desk { grid-template-columns: minmax(0, 1fr); }
 @media (max-width: 350px) { .ig-top { gap: 8px; font-size: 16.5px; } .follow { padding: 0 12px; } .ig-note small { font-size: 13px; } }
 @media (min-width: 900px) { .desk { grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); } .win.reels { grid-row: 1 / span 2; } .desk .social { grid-row: 3; } }
+@media (max-width: 350px) { .ig-face { width: 38px; height: 38px; } .ig-top { font-size: 16px; } }
+@media (min-width: 900px) { .win.reels { grid-row: 1; } .win.three { grid-column: 2; } .desk .social { grid-row: auto; } }

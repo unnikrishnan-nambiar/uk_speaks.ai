@@ -27,7 +27,7 @@ The owner replaced the old black & white notebook look. `site.css` is the base; 
 ## Home page (`index.html`), top to bottom
 1. `uk_speaks.ai`, `by Unnikrishnan Nambiar`, Change colour button.
 2. Window "Hello": photo, `Practical AI for daily life`, bio.
-3. Window "Most watched reels": top 3 reels in an Instagram-style grid (cover, views), Follow button. View counts come from the owner; never guess them.
+3. Window "Most watched reels": top 3 reels in an Instagram-style grid (cover, views), Follow button. Use only the real reel covers from Instagram, never drawn ones. View counts come from the owner; never guess them.
 4. Window "Start here": links to `which-ai/`.
 5. Window "Reel series": links to `claude-master/`.
 6. Instagram and LinkedIn buttons.
