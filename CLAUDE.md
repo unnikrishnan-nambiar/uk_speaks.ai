@@ -27,11 +27,12 @@ The owner replaced the old black & white notebook look. `site.css` is the base; 
 ## Home page (`index.html`), top to bottom
 1. `uk_speaks.ai`, `by Unnikrishnan Nambiar`, Change colour button.
 2. Window "Hello": photo, `Practical AI for daily life`, bio.
-3. Window "Start here": links to `which-ai/`.
-4. Window "Reel series": links to `claude-master/`.
-5. Instagram and LinkedIn buttons.
-6. "More about me" (folded): Who am I, Why, How.
-7. Buy Me a Coffee, personal Instagram link, copyright, houseboat and boat game.
+3. Window "Most watched reels": top 3 reels in an Instagram-style grid (cover, views), Follow button. View counts come from the owner; never guess them.
+4. Window "Start here": links to `which-ai/`.
+5. Window "Reel series": links to `claude-master/`.
+6. Instagram and LinkedIn buttons.
+7. "More about me" (folded): Who am I, Why, How.
+8. Buy Me a Coffee, personal Instagram link, copyright, houseboat and boat game.
 
 When you add, rename or remove something on the home page, update the list in `assets/js/stats.js` and `NAMES` in `tools/home-stats.py` to match.
 

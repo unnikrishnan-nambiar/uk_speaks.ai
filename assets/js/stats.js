@@ -29,6 +29,11 @@
 
   var things = [
     ['.hello', 'Hello'],
+    ['.reel-grid a[href*="Df1oz2sx-Qm"]', 'Reel: English'],
+    ['.reel-grid a[href*="DhAxSC6R_Jb"]', 'Reel: PIN'],
+    ['.reel-grid a[href*="Dfy3qdnSVMq"]', 'Reel: WiFi'],
+    ['.reels .follow', 'Follow button'],
+    ['.ig-note a', 'See all reels'],
     ['a[href="which-ai/"]', 'Which AI should I use'],
     ['a[href="claude-master/"]', 'Claude Master'],
     ['.social a[href*="instagram.com"]', 'Instagram'],
