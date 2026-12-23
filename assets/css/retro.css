@@ -1,6 +1,6 @@
 /* uk_speaks.ai — retro computer theme with three colour schemes.
    Loads after site.css. The scheme is <html data-color="sunset|bright|night">,
-   set by assets/js/theme.js from the "Change colour" button. */
+   set by assets/js/theme.js from the "Jump world" button. */
 
 @font-face { font-family: "Inter Tight"; font-weight: 100 900; font-display: swap; src: url("../fonts/inter-tight.woff2") format("woff2"); }
 @font-face { font-family: "Pixelify Sans"; font-weight: 400 700; font-display: swap; src: url("../fonts/pixelify-sans.woff2") format("woff2"); }
@@ -36,7 +36,7 @@ body { color: var(--page); background: var(--bg) radial-gradient(var(--dot) 1.6p
 .cur { color: var(--cursor); animation: cur 1.2s steps(1) infinite; }
 @keyframes cur { 50% { opacity: 0.15; } }
 
-/* ---- Change colour ---- */
+/* ---- Jump world button ---- */
 .color-btn { display: inline-flex; align-items: center; gap: 9px; flex: none; min-height: 44px; padding: 0 12px; border: var(--line); border-radius: 0; background: #fff; color: var(--ink); font: 700 15px/1 var(--sans); cursor: pointer; box-shadow: 3px 3px 0 var(--ink); }
 .color-btn i { display: flex; }
 .color-btn b { width: 11px; height: 18px; border: 2px solid var(--ink); margin-left: -2px; }

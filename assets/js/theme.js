@@ -1,11 +1,11 @@
-// Two small jobs: the "Change colour" button (remembers the choice on this
+// Two small jobs: the "Jump world" button (remembers the choice on this
 // phone or computer) and the "–" button that folds a window on guide pages.
 (function () {
   'use strict';
   var root = document.documentElement;
   var here = document.currentScript.src;
-  var names = { sunset: 'Sunset', bright: 'Bright', night: 'Night' };
-  var top = { sunset: '#ffe0cf', bright: '#eaf1ff', night: '#1b1d4d' };
+  var names = { sunset: 'Neon', bright: 'Pop', night: 'Monsoon' };
+  var top = { sunset: '#2b1273', bright: '#ffdc2e', night: '#06605a' };
   var order = Object.keys(names);
 
   function show(color) {
@@ -13,18 +13,31 @@
     var meta = document.querySelector('meta[name="theme-color"]');
     if (meta) meta.setAttribute('content', top[color]);
     document.querySelectorAll('.color-btn').forEach(function (b) {
-      b.setAttribute('aria-label', 'Change colour. Now: ' + names[color]);
+      b.setAttribute('aria-label', 'Jump world. Now: ' + names[color]);
     });
   }
 
   show(names[root.getAttribute('data-color')] ? root.getAttribute('data-color') : 'sunset');
 
+  // Three ink slices cover the page, the world changes behind them, they leave.
+  function jump(change) {
+    if (matchMedia('(prefers-reduced-motion: reduce)').matches) { change(); return; }
+    var old = document.querySelector('.jump');
+    if (old) old.remove();
+    var j = document.createElement('div');
+    j.className = 'jump';
+    j.innerHTML = '<b></b><b></b><b></b>';
+    document.body.appendChild(j);
+    setTimeout(change, 330);
+    setTimeout(function () { j.remove(); }, 800);
+  }
+
   document.addEventListener('click', function (event) {
     var btn = event.target.closest('.color-btn');
     if (btn) {
       var next = order[(order.indexOf(root.getAttribute('data-color')) + 1) % order.length];
-      show(next);
-      try { localStorage.setItem('uk-color', next); } catch (e) {}
+      jump(function () { show(next); });
+      try { localStorage.setItem('uk-world', next); } catch (e) {}
       return;
     }
     // The boat game is fetched only when someone wants to play.

@@ -76,7 +76,7 @@ def main():
     print(f"Home page, {start:%d %b} to {end - second:%d %b %Y} (India time)")
     print(f"Visitors: {visitors} (the {args.days} days before: {earlier})\n")
     print(f"{'':24}{'saw it':>8}{'% saw':>7}{'tapped':>8}{'% tapped':>10}{'before':>8}")
-    for name in NAMES + ["Change colour"]:
+    for name in NAMES + ["Jump world"]:
         seen, tap = count(now, "home-seen: " + name), count(now, "home-tap: " + name)
         saw = (str(seen), share(seen)) if name in NAMES else ("-", "-")
         print(f"{name:24}{saw[0]:>8}{saw[1]:>7}{tap:>8}{share(tap):>10}{count(before, 'home-tap: ' + name):>8}")

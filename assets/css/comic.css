@@ -1,0 +1,126 @@
+/* uk_speaks.ai — comic worlds. Loads after retro.css.
+   Every panel is "printed" with the pink and blue ink slightly out of line. */
+@font-face { font-family: "Knewave"; font-display: swap; src: url("../fonts/knewave.woff2") format("woff2"); }
+:root, [data-color="sunset"] { --bg: #2b1273; --dot: #45239c; --sky: #190850; --lit: #ffd21f; --page: #fff; --ink: #14072f; --c1: #ffd21f; --c2: #ff5aa5; --c3: #2fd9ff; --p1: #ff2e88; --p2: #12d8ff; --cursor: #ffd21f; --soft: #f1ecff;
+  --boat: url("../img/retro/boat-night.png"); --land: url("../img/retro/land-night.png"); --palms: url("../img/retro/palms-night.png"); --ground: url("../img/retro/ground-night.png"); }
+[data-color="bright"] { --bg: #ffdc2e; --dot: #ffb300; --sky: #ff9d00; --lit: #fff3b0; --page: #1a1208; --ink: #1a1208; --c1: #3fd0ff; --c2: #ff6a55; --c3: #ffe14a; --p1: #ff3b30; --p2: #14b4f0; --cursor: #ff3b30; --soft: #fff6cf;
+  --boat: url("../img/retro/boat-blocks.png"); --land: url("../img/retro/land-blocks.png"); --palms: url("../img/retro/palms-blocks.png"); --ground: url("../img/retro/ground-blocks.png"); }
+[data-color="night"] { --bg: #06605a; --dot: #0d7d74; --sky: #034440; --lit: #ffb52e; --page: #fff; --ink: #042522; --c1: #ffb52e; --c2: #ff8a6b; --c3: #86f2c8; --p1: #ff6b4a; --p2: #5dffd0; --cursor: #ffb52e; --soft: #e6fbf3;
+  --boat: url("../img/retro/boat-sunset.png"); --land: url("../img/retro/land-sunset.png"); --palms: url("../img/retro/palms-sunset.png"); --ground: url("../img/retro/ground-sunset.png"); }
+:root { --label: "Knewave", "Inter Tight", sans-serif; }
+
+/* The world: printed dots, one city hanging from the top, one standing at the bottom. */
+body { position: relative; overflow-x: clip; background: var(--bg) radial-gradient(var(--dot) 3.4px, transparent 3.7px) 0 0 / 15px 15px; }
+body::before, body::after { content: ""; position: absolute; z-index: -1; left: 0; right: 0; height: 230px; pointer-events: none; background: var(--sky); -webkit-mask: url("../img/city.svg") 50% 100% / 780px 230px repeat-x; mask: url("../img/city.svg") 50% 100% / 780px 230px repeat-x; }
+body::before { top: 0; transform: scaleY(-1); }
+body::after { bottom: 34px; }
+main { position: relative; }
+.lights { position: absolute; z-index: -1; left: 0; right: 0; top: 0; height: 230px; transform: scaleY(-1); pointer-events: none; background: var(--lit); opacity: 0.55; -webkit-mask: url("../img/city-lights.svg") 50% 100% / 780px 230px repeat-x; mask: url("../img/city-lights.svg") 50% 100% / 780px 230px repeat-x; }
+
+/* Name: three ink plates. They snap into line once, when the page opens. */
+.logo, .brand { font-weight: 400; letter-spacing: 0; color: #fff; }
+.logo { font-size: clamp(46px, 15.2vw, 64px); line-height: 1.05; margin-left: -2px; text-shadow: -4px 3px 0 var(--p1), 4px -2px 0 var(--p2), 0 0 0 var(--ink); animation: snap 0.7s cubic-bezier(.2, 1.6, .4, 1) both; }
+@keyframes snap { from { text-shadow: -46px 10px 0 var(--p1), 46px -8px 0 var(--p2), 0 0 0 var(--ink); } }
+.guide .brand { font-size: 28px; text-shadow: -2.5px 2px 0 var(--p1), 2.5px -1.5px 0 var(--p2); }
+[data-color="bright"] .logo, [data-color="bright"] .brand { color: var(--ink); }
+.byline { padding: 5px 10px; background: var(--ink); color: #fff; }
+
+/* Panels with cut edges. The shape is drawn behind, so text never gets clipped. */
+.win, .guide .card, .prompt, .closer { position: relative; isolation: isolate; border: 0; background: none; box-shadow: none; padding: 20px 18px 22px; filter: drop-shadow(-5px 5px 0 var(--p1)) drop-shadow(6px -3px 0 var(--p2)); }
+.win::before, .guide .card::before, .prompt::before, .closer::before,
+.win::after, .guide .card::after, .prompt::after, .closer::after { content: ""; position: absolute; z-index: -1; inset: 0; clip-path: var(--cut); background: var(--ink); }
+.win::after, .guide .card::after { inset: 4px; background: #fff; }
+.win, .guide .card, .prompt, .closer { --cut: polygon(0 9px, 100% 0, calc(100% - 7px) 100%, 5px calc(100% - 7px)); }
+.win:nth-child(even), .guide > :nth-child(even) { --cut: polygon(6px 0, calc(100% - 3px) 8px, 100% calc(100% - 9px), 0 100%); }
+.desk { gap: 34px; margin-top: 34px; padding-right: 0; }
+.guide { gap: 34px; padding-right: 16px; }
+
+/* Title bars become caption boxes stuck over the corner of the panel. */
+.bar, .card > .label:first-child:not(.keyword), .win.two .bar, .win.three .bar, .win.reels .bar { width: fit-content; max-width: calc(100% + 8px); min-height: 0; gap: 8px; margin: -34px 0 4px -14px; padding: 3px 14px 5px; border: 3px solid var(--ink); background: var(--c1); transform: rotate(-2deg); transform-origin: 0 100%; }
+.bar .stripes { display: none; }
+.bar .label, .card > .label:first-child:not(.keyword), .win.reels .bar h2 { font-weight: 400; font-size: 21px; line-height: 1.2; }
+.win.two .bar, .prompt .bar { background: var(--c2); } .win.three .bar { background: var(--c3); }
+.guide .bar { padding-right: 4px; } .prompt .bar { padding: 2px 4px 2px 14px; }
+.guide .card.is-folded, .prompt.is-folded { padding-bottom: 8px; }
+.keyword { font-weight: 400; font-size: 20px; padding: 5px 13px 7px; transform: rotate(-3deg); width: fit-content; }
+.section-break { font-weight: 400; font-size: 27px; margin: 0 0 6px; }
+
+.win h2, .step > .step-title, .closer-title, .home .tagline, .guide-title, .more h2, .more summary, .guide .card-link-title { font-family: var(--label); font-weight: 400; letter-spacing: 0; }
+.win h2 { font-size: 26px; line-height: 1.12; } .guide-title { font-size: 40px; line-height: 1.18; } .step > .step-title { font-size: 25px; } .closer-title { font-size: 34px; } .more summary { font-size: 23px; padding: 0; min-height: 44px; } .more h2 { font-size: 21px; } .more { padding: 12px 18px 16px; } .more div { padding: 6px 0 4px; }
+a.win:hover { transform: rotate(-0.8deg); box-shadow: none; } a.win:hover h2 { text-decoration-thickness: 2px; }
+
+/* Hello */
+.home { padding-top: 26px; }
+.home .tagline { font-size: clamp(27px, 8.4vw, 33px); line-height: 1.1; } .home .tagline mark { background: var(--c1); transform: rotate(-2deg); padding: 0 0.28em 0.1em; margin-top: 4px; }
+.pic { width: 122px; height: 142px; border: 0; transform: rotate(-3deg); box-shadow: 0 0 0 4px var(--ink), -7px 7px 0 3px var(--p1), 7px -5px 0 3px var(--p2); margin: 6px 4px 8px 6px; }
+.pic s { display: none; }
+.pic div { background-size: auto 138%; background-position: 50% 40%; }
+.pic::after { content: ""; position: absolute; inset: 0; background: radial-gradient(var(--p1) 2.2px, transparent 2.5px) 0 0 / 8px 8px; -webkit-mask: linear-gradient(35deg, #000 6%, transparent 46%); mask: linear-gradient(35deg, #000 6%, transparent 46%); mix-blend-mode: multiply; }
+
+/* Reels */
+.reel-grid { gap: 5px; margin: 4px -9px 0; padding: 0; background: none; }
+.reel-grid a { box-shadow: inset 0 0 0 4px var(--ink); } .reel-grid img { padding: 0; border: 4px solid var(--ink); }
+.reel-grid li:nth-child(1) { transform: rotate(-1.4deg); } .reel-grid li:nth-child(2) { transform: translateY(5px); } .reel-grid li:nth-child(3) { transform: rotate(1.4deg); }
+.views { left: 4px; bottom: 4px; }
+.ig-face { box-shadow: 0 0 0 3px var(--p1); }
+.follow { clip-path: polygon(0 4px, 100% 0, calc(100% - 4px) 100%, 5px calc(100% - 3px)); padding: 0 22px; }
+.ig-note { margin-top: 6px; }
+
+/* Buttons */
+.btn, .guide .card:not(.on-ink) .btn-primary { border: 4px solid var(--ink); box-shadow: -4px 4px 0 var(--p1), 4px -3px 0 var(--p2); }
+.btn { font-family: var(--label); font-weight: 400; font-size: 20px; }
+.btn.loud, .guide .card:not(.on-ink) .btn-primary { background: var(--c1); }
+.color-btn { border-width: 4px; font-family: var(--label); font-weight: 400; font-size: 17px; box-shadow: -3px 3px 0 var(--p1), 3px -2px 0 var(--p2); }
+.color-btn i { display: none; } [data-color="night"] .color-btn { box-shadow: -3px 3px 0 var(--p1), 3px -2px 0 var(--p2); }
+.closer .btn { box-shadow: none; }
+.play-btn { border-width: 4px; }
+
+/* Guides */
+.guide .quick-steps { margin: 4px -8px 0; } .quick-steps li { padding: 13px 6px 14px; border-top-width: 4px; }
+.quick-steps li::before, .step > .step-num { font-family: var(--label); font-weight: 400; transform: rotate(-4deg); }
+.wordbox { border-left: 6px solid var(--c1); }
+.foot small { font-size: 14px; }
+.scene { background-color: transparent; }
+
+/* Jump: three ink slices wipe across, and you land in another world. */
+.jump { position: fixed; z-index: 99; inset: 0; pointer-events: none; overflow: hidden; }
+.jump b { position: absolute; left: -15%; width: 130%; height: 38%; transform: translateX(-125%) skewY(-7deg); animation: slice 0.62s cubic-bezier(.7, 0, .3, 1) both; }
+.jump b:nth-child(1) { top: -4%; background: var(--p1); } .jump b:nth-child(2) { top: 30%; background: #fff radial-gradient(var(--p2) 6px, transparent 6.5px) 0 0 / 19px 19px; animation-delay: 0.05s; animation-direction: normal; animation-name: slice-back; } .jump b:nth-child(3) { top: 64%; height: 46%; background: var(--p2); animation-delay: 0.1s; }
+@keyframes slice { 45%, 55% { transform: translateX(0) skewY(-7deg); } 100% { transform: translateX(125%) skewY(-7deg); } }
+@keyframes slice-back { 0% { transform: translateX(125%) skewY(-7deg); } 45%, 55% { transform: translateX(0) skewY(-7deg); } 100% { transform: translateX(-125%) skewY(-7deg); } }
+
+@media (min-width: 900px) {
+  .logo { font-size: 104px; text-shadow: -7px 5px 0 var(--p1), 7px -4px 0 var(--p2); } .byline { padding: 6px 12px; flex: none; margin: 0 auto 12px 0; }
+  .home { padding-top: 48px; } .desk { gap: 48px 44px; margin-top: 44px; }
+  .hello { padding: 30px; } .hello .bar { margin: -46px 0 14px -30px; } .pic { width: 230px; height: 270px; } .home .tagline { font-size: 42px; }
+  .win h2 { font-size: 31px; } .guide-title { font-size: 56px; } .color-btn { font-size: 20px; padding: 0 18px; min-height: 52px; }
+}
+@media (max-width: 350px) { .guide .topbar .color-btn { font-size: 15px; } .guide .brand { font-size: 23px; } .pic { width: 100px; height: 118px; } .guide-title { font-size: 33px; } .me { gap: 14px; } }
+@media (prefers-reduced-motion: reduce) { .logo { animation: none; } .jump { display: none; } }
+.guide-title .underline { background: linear-gradient(var(--c2), var(--c2)) 0 100% / 100% 74% no-repeat; padding: 0 0.18em; }
+@keyframes cur { 50% { opacity: 0.4; } }
+.pic::after { -webkit-mask: linear-gradient(35deg, #000 4%, transparent 32%); mask: linear-gradient(35deg, #000 4%, transparent 32%); }
+.home .social { gap: 22px; }
+@media (min-width: 900px) { .desk { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); } }
+@media (max-width: 350px) { .views { font-size: 13px; padding: 3px 5px; }
+  .ig-face { width: 38px; height: 38px; } .ig-top { font-size: 15.5px; } .follow { padding: 0 14px; } .btn { font-size: 17px; padding: 0 2px; gap: 6px; } .home .tagline { font-size: 25px; }
+}
+@media (min-width: 900px) { .me { gap: 34px; } .home-top .logo { margin-right: 14px; } }
+@media (min-width: 900px) { .me { gap: 34px; } .home-top .logo { margin-right: 14px; } }
+.home .tagline mark { white-space: nowrap; } @media (min-width: 900px) { .home .tagline { font-size: 37px; } }
+
+/* Whole words only in caption boxes, and room for a box inside another box. */
+.guide-title { font-size: 37px; }
+.guide .bar .label { overflow-wrap: normal; min-width: min-content; }
+.prompt .bar { max-width: calc(100% + 18px); } .prompt .bar .label { font-size: 19px; }
+.guide .card .prompt { margin-top: 30px; }
+.guide .style-body > .card { padding: 0; margin-top: 14px; filter: none; } .guide .style-body > .card::before, .guide .style-body > .card::after { display: none; }
+.style-body .bar { flex-wrap: wrap; margin-left: -14px; } .style-body .prompt .bar .label { flex: 1 0 100%; padding-bottom: 0; }
+.style-body > .card > .bar, .style-body > .card > .label:first-child:not(.keyword) { margin: 0 0 8px; padding: 3px 4px 5px 14px; }
+.card .label.keyword { font-family: var(--label); font-weight: 400; font-size: 20px; }
+.notfound .chip { font-family: var(--label); font-weight: 400; font-size: 20px; letter-spacing: 0; text-transform: none; transform: rotate(-3deg); }
+.notfound .home-title { font-family: var(--label); font-weight: 400; letter-spacing: 0; font-size: 52px; color: var(--page); }
+.notfound .tagline { font-family: var(--sans); font-size: 20px; color: var(--page); }
+@media (min-width: 720px) { .guide-title { font-size: 54px; } }
+@media (max-width: 350px) { .guide-title { font-size: 32px; } }
+@media (max-width: 350px) { .prompt .bar { flex-wrap: wrap; } .prompt .bar .label { flex: 1 0 100%; padding-bottom: 0; } }

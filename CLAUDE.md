@@ -9,23 +9,25 @@ The mockups in `design/` show the first, black & white version. They are history
 
 ## Hard constraints
 - Plain static HTML/CSS. No frameworks, no build step, no npm. Hosted on **GitHub Pages**.
-- **Mobile-first**: ~95% of traffic is phones, mostly inside Instagram's in-app browser. Design at 390px wide, then let it breathe up to a ~480px centered column. Exception: from 900px the **home page** becomes two columns of windows, like an old computer desktop, so wide screens don't look empty; guides stay single-column everywhere (680px wide from 720px screens).
-- Fast on 4G: total home page weight under ~150KB. Little JS: `theme.js` (colour button, folding windows), the boat game on tap, `stats.js` + `count.js` (anonymous visit and tap counts, home page only, no cookies), the official Buy Me a Coffee button script (yellow button, approved by the owner), and the owner's Ferry embed script (`api.ferry.ryxai.in/static/embed.js`) on every page. Guides get one tiny script for copy buttons.
+- **Mobile-first**: ~95% of traffic is phones, mostly inside Instagram's in-app browser. Design at 390px wide, then let it breathe up to a ~480px centered column. Exception: from 900px the **home page** becomes two columns of panels so wide screens don't look empty; guides stay single-column everywhere (680px wide from 720px screens).
+- Fast on 4G: total home page weight under ~150KB. Little JS: `theme.js` (Jump world button, folding panels), the boat game on tap, `stats.js` + `count.js` (anonymous visit and tap counts, home page only, no cookies), the official Buy Me a Coffee button script (yellow button, approved by the owner), and the owner's Ferry embed script (`api.ferry.ryxai.in/static/embed.js`) on every page. Guides get one tiny script for copy buttons.
 - **Relative links only** for internal links and assets. The site must work at `username.github.io/repo/` today and on a custom domain later.
 - No mention of the hidden DM guides (`g/`) anywhere public. Exception: the public guide `which-ai/` is linked from the home page as a card.
 
-## Design system: retro computer, with Kerala pixel art (since December 2026)
-The owner replaced the old black & white notebook look. `site.css` is the base; **`retro.css` loads after it and holds the theme**. Change the look in `retro.css`.
-- Three colour schemes on `<html data-color="sunset|bright|night">`, picked with the **Change colour** button (`theme.js`, remembered per device). Always use the variables (`--bg --page --ink --c1 --c2 --c3 --soft`), never fixed colours, and check all three. Sunset is the default.
-- Every card is a window: 3px outline, square corners, hard 6px shadow, coloured title bar. A `.label` that is the first child of a `.card` becomes the title bar by itself, and guide windows get a working "–" fold button. No fake buttons that do nothing.
-- Type: **Pixelify Sans** only for the wordmark, title bars and dividers (with ligatures off, or "fi" becomes unreadable). **Inter Tight** (500, 800) for everything people read. Body text at least 16px.
+## Design system: comic worlds, with a pixel houseboat (since 23 December 2026)
+The owner chose a bold comic-book look: a page printed slightly out of line, in one of three "worlds". **Never name or show any film, its characters, logos or webs, in pages, code comments or commits.** CSS loads in this order: `site.css` (base), `retro.css` (layout and components), `comic.css` (the look). Change the look in `comic.css`.
+- Three worlds on `<html data-color="sunset|bright|night">` = Neon (default), Pop, Monsoon, picked with the **Jump world** button (`theme.js`, remembered per device). Always use the variables (`--bg --page --ink --c1 --c2 --c3 --p1 --p2 --soft`), never fixed colours, and check all three.
+- Every card is a slanted panel drawn behind the text (`::before`/`::after`, so text is never clipped) with pink and blue ink peeking out. A `.label` that is the first child of a `.card` becomes a tilted caption box, and guide panels get a working "–" fold button. No fake buttons that do nothing.
+- Type: **Knewave** for the wordmark, titles, caption boxes and home buttons. **Inter Tight** (500, 800) for everything people read. Body text at least 16px. Never let a caption box split a word.
+- A city hangs upside down from the top and stands at the bottom (`assets/img/city.svg`, `city-lights.svg`). The `<div class="lights">` right after `<body>` is part of it.
 - The "_" in uk_speaks.ai is a blinking cursor.
-- The houseboat (kettuvallam) scene closes every page; the boat sails right to left. Art is in `assets/img/retro/`, drawn at 1 pixel = 3 screen pixels. The boat game (`game.js`) is on the home page only and loads when someone taps Play.
+- The pixel houseboat (kettuvallam) scene closes every page; the boat sails right to left. Art is in `assets/img/retro/`, drawn at 1 pixel = 3 screen pixels. The boat game (`game.js`) is on the home page only and loads when someone taps Play.
+- Motion: the wordmark snaps into line once, and Jump world slices the page. Both are off for people who ask for less motion.
 - Words must be easy for a 10-year-old. Touch targets ≥ 44px. Works from 320px wide to PC.
 - Long prompts show the first lines with "Show all"; Copy always copies the full text.
 
 ## Home page (`index.html`), top to bottom
-1. `uk_speaks.ai`, `by Unnikrishnan Nambiar`, Change colour button.
+1. `uk_speaks.ai`, `by Unnikrishnan Nambiar`, Jump world button.
 2. Window "Hello": photo, `Practical AI for daily life`, bio.
 3. Window "Most watched reels": top 3 reels in an Instagram-style grid (cover, views), Follow button. Use only the real reel covers from Instagram, never drawn ones. View counts come from the owner; never guess them.
 4. Window "Start here": links to `which-ai/`.
@@ -38,7 +40,7 @@ When you add, rename or remove something on the home page, update the list in `a
 
 ## Guide template (`g/_template/index.html`)
 Each guide lives at `g/<slug>/index.html` (e.g. `g/reply-prompt/`). Copy the template folder to make a new one. Structure:
-1. Top bar: `uk_speaks.ai` (bold) left, Change colour button right.
+1. Top bar: `uk_speaks.ai` (bold) left, Jump world button right.
 2. Intro card: keyword chip (e.g. `Prompt`, `Money`), H1 title, one-line summary.
 3. Numbered step cards: giant `01`, `02`… numeral (52px, 800), step title (20px, 800), short description.
 4. Prompt cards (between steps where needed): solid black, label `PROMPT 1`, white pill **Copy** button, prompt text in monospace. Copy button behavior:
@@ -53,11 +55,11 @@ Each guide lives at `g/<slug>/index.html` (e.g. `g/reply-prompt/`). Copy the tem
 - Design the first screen for Instagram's in-app browser: title and first step should be visible without scrolling much; no hover-dependent UI.
 
 ## Head tags (both page types)
-- `<meta name="viewport" content="width=device-width, initial-scale=1">`, `<meta name="theme-color" content="#ffe0cf">` (`theme.js` updates it), a real `<title>` and `<meta name="description">`.
+- `<meta name="viewport" content="width=device-width, initial-scale=1">`, `<meta name="theme-color" content="#2b1273">` (`theme.js` updates it), a real `<title>` and `<meta name="description">`.
 - Open Graph + Twitter: `og:title`, `og:description`, `og:image`, `og:url`, `og:type`, `twitter:card=summary_large_image`.
 - **`og:image` and `og:url` must be absolute URLs** — link previews break with relative ones. This is the one exception to "relative links only". Keep the base URL in one obvious, consistent string (`https://BASE_URL/`) so switching to a custom domain is a single find-and-replace, and document that in the README.
 - OG images (1200×630, PNG/JPG, under ~300KB), in `assets/og/`:
-  - `og-home.png`: retro style, `uk_speaks.ai`, tagline, photo.
+  - `og-home.png`: comic style, `uk_speaks.ai`, tagline, photo.
   - `og-guide-default.png`: generic guide fallback.
   - Per-guide images optional (`og-<slug>.png`): keyword chip + guide title + handle.
   - Create simple placeholder versions now (e.g. generate with a small script or SVG→PNG) and note in the README that they can be replaced with Canva/Figma exports.

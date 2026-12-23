@@ -65,7 +65,7 @@
   document.addEventListener('click', function (event) {
     var el = event.target.closest('a, button, summary');
     if (!el) return;
-    if (el.matches('.color-btn')) { note('tap', 'Change colour'); return; }
+    if (el.matches('.color-btn')) { note('tap', 'Jump world'); return; }
     var name = nameOf(el);
     if (name) note('tap', name);
   }, true);

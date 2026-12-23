@@ -22,12 +22,13 @@ g/_template/index.html     copy this to make a guide (not deployed)
 g/reply-prompt/index.html  sample guide
 assets/css/site.css        shared by every page
 assets/js/copy.js          copy buttons, guides only
-assets/css/retro.css       the look: retro windows, three colour schemes
-assets/js/theme.js         Change colour button, folding windows
+assets/css/retro.css       layout and components
+assets/css/comic.css       the look: comic panels, three worlds
+assets/js/theme.js         Jump world button, folding panels
 assets/js/game.js          boat game, loaded when someone taps Play
 assets/js/stats.js         counts home page visits and taps (GoatCounter)
 assets/js/count.js         GoatCounter's own script, unchanged
-assets/fonts/              Inter Tight + Pixelify Sans, subset WOFF2
+assets/fonts/              Inter Tight + Knewave, WOFF2
 assets/img/retro/          houseboat pixel art
 assets/img/photo.webp|jpg  home photo
 assets/og/                 1200×630 link-preview images

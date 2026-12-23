@@ -107,23 +107,41 @@ def make_photo():
     img.save(os.path.join(out, "photo.webp"), quality=80, method=6)
 
 
-# --- OG images: the retro theme in its Sunset colours -----------------------
+# --- OG images: the comic look in its Neon colours ---------------------------
 
-SKY, DOT, PLUM = (255, 224, 207), (242, 174, 144), (36, 16, 54)
-ORANGE, GOLD, PINK = (255, 138, 92), (255, 201, 60), (229, 67, 123)
+SKY, DOT, NIGHT = (43, 18, 115), (69, 35, 156), (25, 8, 80)
+PLUM, GOLD, PINK, CYAN = (20, 7, 47), (255, 210, 31), (255, 46, 136), (18, 216, 255)
 
 
-def backwater():
-    """Dotted sky with the houseboat scene from assets/img/retro along the bottom."""
+def city(img):
+    """The city from assets/img/city.svg, hanging upside down from the top."""
+    d = ImageDraw.Draw(img)
+    for name, color in (("city", NIGHT), ("city-lights", (142, 113, 56))):
+        path = re.search(r' d="([^"]+)"', open(os.path.join(ROOT, "assets", "img", name + ".svg")).read())[1]
+        for shape in re.findall(r"M[^z]*z", path):
+            x = y = 0.0
+            points = []
+            for cmd, nums in re.findall(r"([MLHVhv])([^MLHVhvz]*)", shape):
+                n = [float(v) for v in nums.split()]
+                x, y = {"M": lambda: (n[0], n[1]), "L": lambda: (n[0], n[1]), "H": lambda: (n[0], y),
+                        "V": lambda: (x, n[0]), "h": lambda: (x + n[0], y), "v": lambda: (x, y + n[0])}[cmd]()
+                points.append((x, y))
+            for shift in (0, 780):
+                d.polygon([(px + shift, (230 - py) * 0.9) for px, py in points], fill=color)
+
+
+def world():
+    """Printed dots, the hanging city, and the houseboat along the bottom."""
     img = Image.new("RGB", (1200, 630), SKY)
     d = ImageDraw.Draw(img)
-    for x in range(12, 1200, 24):
-        for y in range(12, 630, 24):
-            d.ellipse([x - 2, y - 2, x + 2, y + 2], fill=DOT)
+    for x in range(10, 1200, 20):
+        for y in range(10, 630, 20):
+            d.ellipse([x - 4, y - 4, x + 4, y + 4], fill=DOT)
+    city(img)
     folder = os.path.join(ROOT, "assets", "img", "retro")
 
     def put(name, x):
-        art = Image.open(os.path.join(folder, name + "-sunset.png")).convert("RGBA")
+        art = Image.open(os.path.join(folder, name + "-night.png")).convert("RGBA")
         art = art.resize((art.width * 3, art.height * 3), Image.NEAREST)
         img.paste(art, (x, 630 - art.height), art)
 
@@ -136,57 +154,64 @@ def backwater():
 
 
 def wordmark(d, xy, size):
-    f = pil_font("pixelify-sans", size, 700)
-    x, y = xy
-    for part, color in (("uk", PLUM), ("_", PINK), ("speaks.ai", PLUM)):
-        x = draw_tracked(d, (x, y), part, f, color, -0.02) - 0.02 * size
+    f = pil_font("knewave", size)
+    off = size * 0.055
+    for dx, dy, plate in ((-off, off * 0.7, PINK), (off, -off * 0.5, CYAN), (0, 0, None)):
+        x = xy[0] + dx
+        for part, color in (("uk", PAPER), ("_", GOLD), ("speaks.ai", PAPER)):
+            x = draw_tracked(d, (x, xy[1] + dy), part, f, plate or color)
 
 
-def window(d, box, bar, title, color=ORANGE):
+def panel(d, box, title):
+    """A slanted panel with pink and blue ink out of line, and a caption box on its corner."""
     x0, y0, x1, y1 = box
-    d.rectangle([x0 + 12, y0 + 12, x1 + 12, y1 + 12], fill=PLUM)
-    d.rectangle(box, fill=PAPER, outline=PLUM, width=6)
-    d.rectangle([x0, y0, x1, y0 + bar], fill=color, outline=PLUM, width=6)
-    f = pil_font("pixelify-sans", 38, 700)
-    end = draw_tracked(d, (x0 + 28, y0 + 11), title, f, PLUM)
-    for i in range(3):
-        d.rectangle([end + 26, y0 + 20 + i * 12, x1 - 28, y0 + 24 + i * 12], fill=PLUM)
+    shape = [(x0, y0 + 14), (x1, y0), (x1 - 12, y1), (x0 + 8, y1 - 12)]
+    for dx, dy, color in ((-10, 10, PINK), (12, -6, CYAN), (0, 0, PLUM)):
+        d.polygon([(x + dx, y + dy) for x, y in shape], fill=color)
+    d.polygon([(x0 + 8, y0 + 22), (x1 - 8, y0 + 8), (x1 - 19, y1 - 8), (x0 + 15, y1 - 20)], fill=PAPER)
+    f = pil_font("knewave", 40)
+    w = tracked_width(d, title, f)
+    d.polygon([(x0 - 14, y0 - 26), (x0 + w + 36, y0 - 36), (x0 + w + 40, y0 + 26), (x0 - 10, y0 + 38)], fill=PLUM)
+    d.polygon([(x0 - 8, y0 - 20), (x0 + w + 30, y0 - 30), (x0 + w + 34, y0 + 21), (x0 - 4, y0 + 32)], fill=GOLD)
+    draw_tracked(d, (x0 + 12, y0 - 27), title, f, PLUM)
 
 
 def make_og_home():
-    img = backwater()
+    img = world()
     d = ImageDraw.Draw(img)
-    wordmark(d, (56, 34), 92)
-    window(d, [56, 158, 1132, 432], 62, "Hello")
+    wordmark(d, (56, 20), 104)
+    panel(d, (64, 208, 1130, 462), "Hello")
     photo = Image.open(os.path.join(ROOT, "assets", "img", "photo.jpg")).convert("RGB")
     c = photo.width // 6
-    photo = photo.crop((c, c - 8, photo.width - c, photo.height - c - 8)).resize((168, 168), Image.LANCZOS)
-    img.paste(photo, (92, 242))
-    d.rectangle([90, 240, 260, 410], outline=PLUM, width=5)
-    f = pil_font("inter-tight", 66, 800)
-    draw_tracked(d, (300, 240), "Practical AI for", f, PLUM, -0.03)
-    w = tracked_width(d, "daily life", f, -0.03)
-    d.rectangle([292, 326, 316 + w, 406], fill=GOLD)
-    draw_tracked(d, (300, 324), "daily life", f, PLUM, -0.03)
+    photo = photo.crop((c, c - 8, photo.width - c, photo.height - c - 8)).resize((174, 174), Image.LANCZOS)
+    d.rectangle([92, 254, 278, 440], fill=PINK)
+    d.rectangle([108, 242, 294, 428], fill=CYAN)
+    d.rectangle([100, 248, 286, 434], fill=PLUM)
+    img.paste(photo, (106, 254))
+    f = pil_font("knewave", 70)
+    draw_tracked(d, (330, 246), "Practical AI for", f, PLUM)
+    w = tracked_width(d, "daily life", f)
+    d.polygon([(320, 348), (350 + w, 340), (354 + w, 420), (324, 428)], fill=GOLD)
+    draw_tracked(d, (334, 334), "daily life", f, PLUM)
     save_og(img, "og-home.png", full_color=True)  # a palette would posterize the photo
 
 
 def make_og_guide(keyword, title, filename):
-    img = backwater()
+    img = world()
     d = ImageDraw.Draw(img)
-    wordmark(d, (56, 30), 54)
-    window(d, [56, 112, 1132, 438], 62, keyword)
+    wordmark(d, (60, 14), 66)
+    panel(d, (64, 156, 1130, 462), keyword)
     size = 92
     while True:
-        f = pil_font("inter-tight", size, 800)
-        lines = wrap(d, title, f, 1000, -0.035)
-        if len(lines) * size * 1.08 <= 226 or size <= 44:
+        f = pil_font("knewave", size)
+        lines = wrap(d, title, f, 980)
+        if len(lines) * size * 1.12 <= 232 or size <= 44:
             break
         size -= 4
-    ty = 174 + (264 - len(lines) * size * 1.08) / 2 - size * 0.06
+    ty = 196 + (246 - len(lines) * size * 1.12) / 2 - size * 0.22
     for line in lines:
-        draw_tracked(d, (92, ty), line, f, PLUM, -0.035)
-        ty += size * 1.08
+        draw_tracked(d, (100, ty), line, f, PLUM)
+        ty += size * 1.12
     save_og(img, filename)
 
 
