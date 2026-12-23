@@ -6,7 +6,7 @@
   <meta name="robots" content="noindex">
   <title>Page not found — uk_speaks.ai</title>
   <meta name="description" content="This page doesn't exist. Head back to uk_speaks.ai.">
-  <meta name="theme-color" content="#0a0a0a">
+  <meta name="theme-color" content="#ffe0cf">
   <!-- GitHub Pages serves this file at whatever URL was missing, at any
        depth, so relative paths can't be trusted here. The <base> pins them
        to BASE_URL (see README). -->
@@ -15,9 +15,16 @@
   <link rel="icon" href="favicon-32.png" type="image/png" sizes="32x32">
   <link rel="apple-touch-icon" href="apple-touch-icon.png">
   <link rel="stylesheet" href="assets/css/site.css?v=24">
+  <link rel="stylesheet" href="assets/css/retro.css?v=1">
+  <script>try{document.documentElement.setAttribute("data-color",localStorage.getItem("uk-color")||"sunset")}catch(e){}</script>
+  <script src="assets/js/theme.js?v=1" defer></script>
 </head>
 <body>
-  <main class="page notfound">
+  <main class="page guide notfound">
+    <header class="topbar">
+      <a class="brand" href="./">uk<span class="cur">_</span>speaks.ai</a>
+      <button class="color-btn" type="button"><i aria-hidden="true"><b></b><b></b><b></b></i>Change colour</button>
+    </header>
     <span class="label chip">Error 404</span>
     <h1 class="home-title">Nothing here.</h1>
     <p class="tagline">This page doesn't exist.</p>
@@ -26,6 +33,7 @@
       <a class="btn-primary" href="./">Go to uk_speaks.ai</a>
     </div>
   </main>
+  <div class="scene" aria-hidden="true"></div>
   <script src="https://api.ferry.ryxai.in/static/embed.js" data-api="https://api.ferry.ryxai.in" data-tenant="user-56f1ae96"></script>
 </body>
 </html>

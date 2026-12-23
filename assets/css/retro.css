@@ -1,0 +1,227 @@
+/* uk_speaks.ai — retro computer theme with three colour schemes.
+   Loads after site.css. The scheme is <html data-color="sunset|bright|night">,
+   set by assets/js/theme.js from the "Change colour" button. */
+
+@font-face { font-family: "Inter Tight"; font-weight: 100 900; font-display: swap; src: url("../fonts/inter-tight.woff2") format("woff2"); }
+@font-face { font-family: "Pixelify Sans"; font-weight: 400 700; font-display: swap; src: url("../fonts/pixelify-sans.woff2") format("woff2"); }
+
+:root {
+  --bg: #ffe0cf; --dot: #f2ae90; --page: #241036; --ink: #241036;
+  --c1: #ff8a5c; --c2: #ffc93c; --c3: #b9a5ff; --cursor: #e5437b;
+  --muted: var(--ink); --soft: #fff0e6;
+  --boat: url("../img/retro/boat-sunset.png"); --land: url("../img/retro/land-sunset.png"); --palms: url("../img/retro/palms-sunset.png"); --ground: url("../img/retro/ground-sunset.png");
+  --sans: "Inter Tight", ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  --label: "Pixelify Sans", ui-monospace, Menlo, monospace;
+  --line: 3px solid var(--ink);
+  --drop: 6px 6px 0 var(--ink);
+}
+[data-color="bright"] {
+  --bg: #eaf1ff; --dot: #a9c2f5; --page: #0b0b12; --ink: #0b0b12;
+  --c1: #ffdf2b; --c2: #5b9bff; --c3: #35d673; --cursor: #ff5a4f; --soft: #eef3ff;
+  --boat: url("../img/retro/boat-blocks.png"); --land: url("../img/retro/land-blocks.png"); --palms: url("../img/retro/palms-blocks.png"); --ground: url("../img/retro/ground-blocks.png");
+}
+[data-color="night"] {
+  --bg: #1b1d4d; --dot: #3a3e86; --page: #ffffff; --ink: #0c0d26;
+  --c1: #ffd84d; --c2: #ff8fb8; --c3: #6fe3e1; --cursor: #ff8fb8; --soft: #eeeefa;
+  --boat: url("../img/retro/boat-night.png"); --land: url("../img/retro/land-night.png"); --palms: url("../img/retro/palms-night.png"); --ground: url("../img/retro/ground-night.png");
+}
+
+body { color: var(--page); background: var(--bg) radial-gradient(var(--dot) 1.6px, transparent 1.7px) 0 0 / 15px 15px; }
+.icon { flex: none; }
+
+/* ---- Name with a blinking cursor for the underscore ---- */
+.logo, .brand { font-family: var(--label); font-weight: 700; color: var(--page); text-decoration: none; letter-spacing: -0.02em; }
+.logo { margin: 0; font-size: clamp(38px, calc((100vw - 40px) / 7.2), 48px); line-height: 1; }
+.guide .brand { font-size: 23px; }
+.cur { color: var(--cursor); animation: cur 1.2s steps(1) infinite; }
+@keyframes cur { 50% { opacity: 0.15; } }
+
+/* ---- Change colour ---- */
+.color-btn { display: inline-flex; align-items: center; gap: 9px; flex: none; min-height: 44px; padding: 0 12px; border: var(--line); border-radius: 0; background: #fff; color: var(--ink); font: 700 15px/1 var(--sans); cursor: pointer; box-shadow: 3px 3px 0 var(--ink); }
+.color-btn i { display: flex; }
+.color-btn b { width: 11px; height: 18px; border: 2px solid var(--ink); margin-left: -2px; }
+.color-btn b:nth-child(1) { background: var(--c1); } .color-btn b:nth-child(2) { background: var(--c2); } .color-btn b:nth-child(3) { background: var(--c3); }
+.color-btn:active, .btn:active, .copy-btn:active { transform: translate(2px, 2px); }
+[data-color="night"] .color-btn { box-shadow: 3px 3px 0 #0c0d26; }
+
+/* ---- Windows ---- */
+.win, .guide .card, .prompt, .closer {
+  display: flex; flex-direction: column; gap: 10px; padding: 16px; margin: 0;
+  border: var(--line); border-radius: 0; background: #fff; color: var(--ink); box-shadow: var(--drop); text-decoration: none;
+}
+.bar { display: flex; align-items: center; gap: 12px; min-height: 40px; margin: -16px -16px 6px; padding: 0 6px 0 14px; border-bottom: var(--line); background: var(--c1); }
+.bar .label, .card > .label:first-child:not(.keyword) { font: 700 19px/1.15 var(--label); letter-spacing: 0; text-transform: none; color: var(--ink); }
+.card > .label:first-child:not(.keyword) { margin: -16px -16px 6px; padding: 9px 14px; min-height: 40px; border-bottom: var(--line); background: var(--c1); }
+.bar .label { flex: 1; min-width: 0; padding: 6px 0; }
+.bar .stripes { flex: 1; height: 15px; margin-right: 6px; background: repeating-linear-gradient(var(--ink) 0 2.5px, transparent 2.5px 6.25px); }
+.bar .stripes ~ .label, .win .bar .label { flex: none; }
+.tip .bar, .tip > .label:first-child:not(.keyword) { background: var(--c3); }
+.fold { flex: none; width: 44px; height: 40px; margin: 0 -4px 0 0; padding: 0; border: 0; background: none; cursor: pointer; display: grid; place-items: center; }
+.fold::before { content: ""; width: 22px; height: 22px; border: 2.5px solid var(--ink); background: linear-gradient(var(--ink), var(--ink)) 50% 78% / 11px 3px no-repeat #fff; }
+.is-folded > .bar .fold::before { background: linear-gradient(var(--ink), var(--ink)) 50% 50% / 11px 3px no-repeat, linear-gradient(var(--ink), var(--ink)) 50% 50% / 3px 11px no-repeat, #fff; }
+.is-folded > :not(.bar) { display: none !important; }
+.guide .card.is-folded, .prompt.is-folded { padding-bottom: 0; }
+.is-folded > .bar { margin-bottom: 0; border-bottom: 0; }
+
+.card-text, .step .card-text, .rules, .wordbox { font-size: 16.5px; line-height: 1.5; color: var(--ink); }
+mark, .guide-title .underline { display: inline-block; padding: 0 0.2em 0.06em; margin-left: 0; background: var(--c2); color: var(--ink); text-decoration: none; }
+
+/* ---- Home ---- */
+.home { max-width: 520px; min-height: 0; margin: 0 auto; padding: 20px 20px 0; display: block; }
+.home .color-btn .w { display: none; }
+.home-top { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px 12px; }
+.home-top .logo { flex: 1 0 100%; }
+.byline { font-size: 16px; font-weight: 600; letter-spacing: 0; }
+.desk { display: grid; gap: 20px; margin-top: 20px; padding-right: 6px; }
+.me { display: flex; align-items: center; gap: 18px; }
+.pic { position: relative; flex: none; width: 112px; height: 112px; border: 2.5px solid var(--ink); }
+.pic div { width: 100%; height: 100%; background: url("../img/photo.jpg?v=2") 50% 45% / 150%; }
+.pic s { position: absolute; width: 12px; height: 12px; border: 2.5px solid var(--ink); background: #fff; }
+.pic s:nth-child(2) { left: -7px; top: -7px; } .pic s:nth-child(3) { right: -7px; top: -7px; } .pic s:nth-child(4) { left: -7px; bottom: -7px; } .pic s:nth-child(5) { right: -7px; bottom: -7px; }
+.home .tagline { font-size: 27px; line-height: 1.14; font-weight: 800; letter-spacing: -0.03em; text-decoration: none; }
+.home .tagline mark { display: table; margin-left: -0.2em; }
+.home .bio { font-size: 16.5px; line-height: 1.5; color: var(--ink); }
+.win.two .bar { background: var(--c2); } .win.three .bar { background: var(--c3); }
+.win h2 { font-size: 21px; line-height: 1.2; font-weight: 800; letter-spacing: -0.02em; }
+a.win:hover { transform: translate(-2px, -2px); box-shadow: 8px 8px 0 var(--ink); }
+a.win:hover h2 { text-decoration: underline; text-decoration-thickness: 3px; text-underline-offset: 4px; }
+.more { padding: 0; gap: 0; }
+.more summary { display: flex; align-items: center; justify-content: space-between; min-height: 52px; padding: 0 16px; font-weight: 800; font-size: 18px; cursor: pointer; list-style: none; }
+.more summary::-webkit-details-marker { display: none; }
+.more summary::after { content: "+"; font-size: 26px; } .more[open] summary::after { content: "\2212"; }
+.more div { display: grid; gap: 14px; padding: 4px 16px 18px; }
+.more h2 { font-size: 18px; } .more p { font-size: 16.5px; line-height: 1.5; }
+.social { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; padding-right: 6px; margin-top: 22px; }
+.desk .social { padding: 0; margin: 0; }
+.btn { display: flex; align-items: center; justify-content: center; gap: 9px; min-height: 58px; padding: 0 6px; border: var(--line); background: #fff; color: var(--ink); box-shadow: var(--drop); font-weight: 800; font-size: 18px; text-decoration: none; }
+.btn.loud { background: var(--c2); }
+.home .bmc { margin-top: 24px; }
+.foot { display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: 0 16px; margin-top: 10px; font-size: 14px; }
+.foot a { display: flex; align-items: center; min-height: 44px; color: var(--page); }
+
+/* ---- Kerala backwater, drawn at 1 pixel = 3 pixels ----
+   The houseboat sails across the screen from right to left. */
+.scene { position: relative; overflow: hidden; height: 174px; margin-top: 14px; image-rendering: pixelated; background: var(--land) 50% 100% / 390px 174px no-repeat, var(--ground) 50% 100% / 195px 174px repeat-x; }
+.scene::after { content: ""; position: absolute; left: 100%; bottom: 0; width: 207px; height: 174px; image-rendering: pixelated; background: var(--boat) 0 0 / 207px 174px no-repeat; animation: sail 26s linear -11s infinite, bob 1.6s steps(1) infinite; }
+@keyframes sail { to { transform: translateX(calc(-100vw - 207px)); } }
+@keyframes bob { 50% { translate: 0 3px; } }
+@media (min-width: 900px) {
+  .scene { background: var(--land) 50% 100% / 390px 174px no-repeat, var(--palms) 9% 100% / 192px 174px no-repeat, var(--palms) 91% 100% / 192px 174px no-repeat, var(--ground) 50% 100% / 195px 174px repeat-x; }
+  .scene::after { animation-duration: 55s, 1.6s; animation-delay: -20s, 0s; }
+}
+@media (prefers-reduced-motion: reduce) { .scene::after { animation: none; left: 50%; margin-left: -104px; } }
+
+/* ---- Boat game ---- */
+.home + .scene { height: 230px; }
+.play-btn { position: absolute; z-index: 3; left: 50%; top: 0; transform: translateX(-50%); min-height: 44px; padding: 0 16px; border: var(--line); background: #fff; color: var(--ink); font: 800 16px/1 var(--sans); cursor: pointer; white-space: nowrap; }
+.scene.is-game { touch-action: manipulation; cursor: pointer; user-select: none; -webkit-user-select: none; }
+.scene.is-game::after { display: none; }
+.is-game .play-btn { left: auto; right: 14px; transform: none; min-width: 72px; }
+.game { position: absolute; left: 0; bottom: 0; height: 174px; image-rendering: pixelated; }
+.game-score { position: absolute; left: 20px; top: 13px; color: var(--page); font: 800 17px/1.2 var(--sans); white-space: pre; }
+.game-say { position: absolute; z-index: 2; left: 50%; top: 56px; transform: translateX(-50%); width: max-content; max-width: calc(100% - 28px); margin: 0; padding: 9px 14px; border: var(--line); background: var(--c2); color: var(--ink); text-align: center; font: 800 17px/1.25 var(--sans); }
+.game-say:empty { display: none; }
+
+/* ---- Guides ---- */
+.guide { gap: 20px; padding: 14px 22px 0 16px; }
+.topbar { padding: 0; }
+.guide-intro { gap: 14px; }
+.keyword { border-radius: 0; background: var(--ink); color: #fff; font: 700 17px/1 var(--label); letter-spacing: 0; text-transform: none; padding: 7px 11px; }
+.guide-title { font-size: 37px; line-height: 1.06; letter-spacing: -0.035em; }
+.guide .quick-steps { gap: 0; margin: 4px -16px -16px; }
+.quick-steps li { align-items: center; gap: 14px; padding: 13px 14px 14px 16px; border-top: var(--line); font-size: 18.5px; line-height: 1.22; letter-spacing: -0.02em; }
+.quick-steps li::before { width: 42px; height: 42px; border: var(--line); border-radius: 0; background: var(--c1); color: var(--ink); font-size: 23px; }
+.quick-steps li:nth-child(3n+2)::before { background: var(--c2); } .quick-steps li:nth-child(3n)::before { background: var(--c3); }
+.quick-steps span { margin-top: 3px; font-size: 16px; line-height: 1.35; color: var(--ink); }
+.section-break { margin: 10px 0 -4px; font: 700 21px/1.1 var(--label); letter-spacing: 0; text-transform: none; color: var(--page); }
+.section-break::after { border-top: 3px dotted var(--page); }
+.guide .step { display: grid; grid-template-columns: auto minmax(0, 1fr); column-gap: 14px; align-items: center; }
+.step > * { grid-column: 1 / -1; min-width: 0; }
+.step > .step-num { grid-column: 1; grid-row: 1; display: grid; place-items: center; width: 54px; height: 54px; border: var(--line); background: var(--c1); font-size: 25px; letter-spacing: -0.02em; }
+.step > .step-title { grid-column: 2; grid-row: 1; font-size: 23px; line-height: 1.14; letter-spacing: -0.03em; }
+.step:nth-child(3n+2 of .step) > .step-num { background: var(--c2); } .step:nth-child(3n of .step) > .step-num { background: var(--c3); }
+.rules { gap: 10px; } .rules li { padding-left: 26px; }
+.rules li::before { border-radius: 0; width: 13px; height: 13px; border-width: 2.5px; }
+.flow li, .wordbox, .mock-form, .mock-mail, .mock-row b, .mock-job, .tools a, .style-body img, .shot img, .shot video { border-radius: 0; }
+.flow li { border: var(--line); font-size: 17px; } .flow span { font-size: 15.5px; color: var(--ink); }
+.flow .flow-end { background: var(--c3); color: var(--ink); } .flow .flow-end span { color: var(--ink); }
+.mock-form, .mock-mail { border: var(--line); box-shadow: none; } .mock-job, .mock-job b { font-size: 16px; } .mock-form figcaption, .mock-mail figcaption { font-size: 14px; color: var(--ink); }
+.prompt { background: var(--ink); color: #fff; }
+.prompt .bar { background: var(--c2); }
+.prompt .bar .label { color: var(--ink); }
+/* Folded prompts stay in the page (height 0, not hidden) so Copy still works
+   in Instagram's browser, which has to select the text to copy it. */
+.prompt.is-folded > .prompt-text { display: block !important; height: 0; overflow: hidden; margin: 0; }
+.is-short .prompt-text { max-height: 154px; overflow: hidden; }
+.show-all { min-height: 48px; border: 2.5px solid #fff; background: none; color: #fff; font: 700 17px/1 var(--sans); cursor: pointer; }
+.closer .social { margin: 4px 0 0; padding: 0; gap: 14px; } .closer .btn { box-shadow: none; }
+.prompt-text { font-family: var(--sans); font-size: 16.5px; line-height: 1.55; color: #fff; }
+.copy-btn { min-height: 44px; margin: 5px 0; border: 2.5px solid var(--ink); border-radius: 0; background: #fff; color: var(--ink); font-size: 16px; }
+.guide .card:not(.on-ink) .btn-primary, .closer .btn-primary { min-height: 58px; padding: 0 10px; border: var(--line); border-radius: 0; background: var(--c2); color: var(--ink); font-size: 18px; }
+.closer { background: var(--ink); color: #fff; }
+.closer-title { font-size: 30px; }
+.closer-note a { font-size: 16px; }
+.guide .style-card { padding: 0; gap: 0; }
+.style-card summary { padding: 12px 16px; } .style-num { display: none; } .style-name { font-size: 19px; } .style-name span { font-size: 15.5px; color: var(--ink); }
+.style-body { padding: 0 16px 18px; }
+.guide .scene { margin: 6px -22px 0 -16px; }
+.wide-scene { width: 100%; }
+
+@media (min-width: 720px) {
+  .guide { max-width: 720px; padding-top: 28px; }
+  .guide-title { font-size: 50px; }
+}
+/* PC: windows spread over a desktop, the way an old computer looked. */
+@media (min-width: 900px) {
+  .home { max-width: 1120px; padding: 36px 32px 0; }
+  .logo { font-size: 76px; }
+  .home .color-btn .w { display: inline; } .home .color-btn .n { display: none; }
+  .home-top { flex-wrap: nowrap; align-items: flex-end; } .home-top .logo { flex: none; } .byline { flex: 1; font-size: 20px; padding-bottom: 8px; }
+  .desk { grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); gap: 28px 32px; margin-top: 30px; align-items: start; }
+  .hello { grid-row: 1 / span 3; padding: 24px; } .hello .bar { margin: -24px -24px 14px; }
+  .me { gap: 30px; } .pic { width: 210px; height: 210px; } .home .tagline { font-size: 42px; line-height: 1.06; } .home .bio { font-size: 20px; margin-top: 10px; }
+  .more { grid-column: 1; } .desk .social { grid-column: 2; }
+  .win h2 { font-size: 25px; }
+}
+@media (prefers-reduced-motion: reduce) { .cur { animation: none; } }
+@media (max-width: 350px) { .guide .topbar .color-btn { padding: 0 8px; font-size: 14px; } .guide .brand { font-size: 20px; } }
+
+/* ---- Less common pieces, so every page matches ---- */
+.style-body > .card:not(.on-ink) { box-shadow: none; }
+.style-body > .card > .bar, .style-body > .card > .label:first-child:not(.keyword) { margin: 0 0 8px; padding-left: 12px; border: var(--line); }
+.style-body .prompt { border-radius: 0; box-shadow: none; }
+.bubble, .side, .tiles > *, .topics > *, .frames img, .table-wrap, .partner-logo img { border-radius: 0; }
+.bubble { font-size: 16.5px; line-height: 1.5; } .bubble--after { border: var(--line); box-shadow: 4px 4px 0 var(--ink); background: #fff; } .bubble--before { background: var(--soft); color: var(--ink); }
+.example-caption { font-size: 15px; color: var(--ink); }
+.table-wrap { border: var(--line); } table.data { font-size: 15.5px; } table.data th { background: var(--c2); color: var(--ink); font-size: 14.5px; }
+.tools a { border: var(--line); } .tools strong { font-size: 17.5px; } .tools span { font-size: 15.5px; color: var(--ink); }
+.shot figcaption, .reel figcaption, .guide-meta { font-size: 14.5px; color: var(--ink); }
+.shot img, .shot video, .reel video { border: var(--line); }
+.wf-n { border: var(--line); border-radius: 0; background: var(--c1); color: var(--ink); }
+.wf-step:nth-child(3n+2) .wf-n { background: var(--c2); } .wf-step:nth-child(3n) .wf-n { background: var(--c3); } .wf-step:nth-child(6) .wf-n { box-shadow: none; }
+.wf-step strong { font-size: 18px; } .wf-step div span { font-size: 16px; color: var(--ink); }
+a.card-link:hover { transform: translate(-2px, -2px); } a.card-link .card-link-title { font-size: 23px; }
+.guide-list { gap: 20px; } .guide-url { border-radius: 0; } .guide-url .prompt-text { font-size: 13.5px; }
+.notfound { min-height: 0; } .notfound .home-title { font-size: 46px; } .notfound .chip { border: var(--line); border-radius: 0; background: var(--c2); color: var(--ink); } .notfound .tagline { font-size: 22px; text-decoration: none; }
+/* Yellow marker that follows the words when a title wraps. */
+.guide-title .underline { display: inline; margin: 0; padding: 0.02em 0.16em 0.06em; -webkit-box-decoration-break: clone; box-decoration-break: clone; }
+.guide-title { line-height: 1.16; overflow-wrap: break-word; }
+.prompt .btn-primary { min-height: 54px; padding: 0 12px; border-radius: 0; background: #fff; color: var(--ink); font-size: 17px; }
+.topics li, .tiles li, .tiles > div { border: 2.5px solid var(--ink); border-radius: 0; }
+.step:not(:has(> .step-num)) { display: flex; }
+.card .label:not(:first-child), table.data th { font-family: var(--sans); font-weight: 800; letter-spacing: 0; text-transform: none; font-size: 15px; }
+.guide .card ul:not([class]), .guide .card ol:not([class]) { margin: 0; padding-left: 22px; font-size: 16.5px; line-height: 1.5; }
+.guide .card ul:not([class]) li + li, .guide .card ol:not([class]) li + li { margin-top: 7px; }
+@media (max-width: 350px) { .guide-title { font-size: 31px; } }
+.bar .label { overflow-wrap: anywhere; }
+@media (max-width: 350px) { .copy-btn { padding: 0 9px; } }
+/* The pixel font joins "fi" into one odd shape, so "First" looked like "Arst". */
+.label, .logo, .brand, .section-break, .keyword, .bar .label { font-variant-ligatures: none; font-feature-settings: "liga" 0, "clig" 0, "dlig" 0; }
+.bar + .quick-steps { margin-top: -16px; } .bar + .quick-steps li:first-child { border-top: 0; }
+/* Short pages: the water stays at the bottom of the screen. */
+body { display: flex; flex-direction: column; }
+body > main { flex: none; }
+body > .scene { flex: none; width: 100%; margin-top: auto; }
+.guide, .home { padding-bottom: 14px; }
+main { overflow-wrap: break-word; } .rules li, .card-text { overflow-wrap: anywhere; }
+.home { width: 100%; }

@@ -22,7 +22,11 @@ g/_template/index.html     copy this to make a guide (not deployed)
 g/reply-prompt/index.html  sample guide
 assets/css/site.css        shared by every page
 assets/js/copy.js          copy buttons, guides only
-assets/fonts/              Plus Jakarta Sans 500/800 + Rajdhani 700, subset WOFF2
+assets/css/retro.css       the look: retro windows, three colour schemes
+assets/js/theme.js         Change colour button, folding windows
+assets/js/game.js          boat game, loaded when someone taps Play
+assets/fonts/              Inter Tight + Pixelify Sans, subset WOFF2
+assets/img/retro/          houseboat pixel art
 assets/img/photo.webp|jpg  home photo
 assets/og/                 1200×630 link-preview images
 favicon.svg, favicon-32.png, apple-touch-icon.png
@@ -46,7 +50,8 @@ tools/make-images.py       regenerates placeholder images (optional)
    python3 tools/make-images.py --guide <slug> KEYWORD "Guide title"
    ```
    Then point `og:image` and `twitter:image` at `assets/og/og-<slug>.png`.
-   Otherwise leave them on `og-guide-default.png`.
+   Otherwise leave them on `og-guide-default.png`. To redraw every guide's
+   preview at once: `python3 tools/make-images.py --all-guides`.
 5. Push to `main`. The guide goes live at `…/g/<slug>/`. Paste that link
    into ManyChat.
 
