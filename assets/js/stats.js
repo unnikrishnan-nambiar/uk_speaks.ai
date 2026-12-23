@@ -36,6 +36,7 @@
     ['.ig-note a', 'See all reels'],
     ['a[href="which-ai/"]', 'Which AI should I use'],
     ['a[href="claude-master/"]', 'Claude Master'],
+    ['a[href="guides/"]', 'Find a guide'],
     ['.social a[href*="instagram.com"]', 'Instagram'],
     ['.social a[href*="linkedin.com"]', 'LinkedIn'],
     ['.more', 'More about me'],

@@ -124,3 +124,5 @@ a.win:hover { transform: rotate(-0.8deg); box-shadow: none; } a.win:hover h2 { t
 @media (min-width: 720px) { .guide-title { font-size: 54px; } }
 @media (max-width: 350px) { .guide-title { font-size: 32px; } }
 @media (max-width: 350px) { .prompt .bar { flex-wrap: wrap; } .prompt .bar .label { flex: 1 0 100%; padding-bottom: 0; } }
+/* Home: "Find a guide" runs across both columns on wide screens. */
+@media (min-width: 900px) { .win.find { grid-column: 1 / -1; grid-row: 3; } .desk .social, .more { grid-row: 4; } }

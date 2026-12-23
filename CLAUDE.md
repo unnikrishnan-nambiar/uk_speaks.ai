@@ -2,8 +2,8 @@
 
 Static site for Unnikrishnan Nambiar (@uk_speaks.ai on Instagram): practical AI for everyday, non-tech people.
 Two things to build:
-1. **Home page** — the only public page.
-2. **Guide page template** — hidden pages delivered only via Instagram DM (ManyChat). Never linked from anywhere public.
+1. **Home page** — the main public page.
+2. **Guide page template** — pages sent by Instagram DM (ManyChat). Since 23 December 2026 the owner also lists all of them on `guides/`, linked from the home page.
 
 The mockups in `design/` show the first, black & white version. They are history: follow the design system below, not them.
 
@@ -12,7 +12,7 @@ The mockups in `design/` show the first, black & white version. They are history
 - **Mobile-first**: ~95% of traffic is phones, mostly inside Instagram's in-app browser. Design at 390px wide, then let it breathe up to a ~480px centered column. Exception: from 900px the **home page** becomes two columns of panels so wide screens don't look empty; guides stay single-column everywhere (680px wide from 720px screens).
 - Fast on 4G: total home page weight under ~150KB. Little JS: `theme.js` (Jump world button, folding panels), the boat game on tap, `stats.js` + `count.js` (anonymous visit and tap counts, home page only, no cookies), the official Buy Me a Coffee button script (yellow button, approved by the owner), and the owner's Ferry embed script (`api.ferry.ryxai.in/static/embed.js`) on every page. Guides get one tiny script for copy buttons.
 - **Relative links only** for internal links and assets. The site must work at `username.github.io/repo/` today and on a custom domain later.
-- No mention of the hidden DM guides (`g/`) anywhere public. Exception: the public guide `which-ai/` is linked from the home page as a card.
+- `guides/` is the only public page that links to the DM guides (`g/`); the home page links to `guides/` and `which-ai/`. The guides and `guides/` stay `noindex`.
 
 ## Design system: comic worlds, with a pixel houseboat (since 23 December 2026)
 The owner chose a bold comic-book look: a page printed slightly out of line, in one of three "worlds". **Never name or show any film, its characters, logos or webs, in pages, code comments or commits.** CSS loads in this order: `site.css` (base), `retro.css` (layout and components), `comic.css` (the look). Change the look in `comic.css`.
@@ -32,9 +32,10 @@ The owner chose a bold comic-book look: a page printed slightly out of line, in 
 3. Window "Most watched reels": top 3 reels in an Instagram-style grid (cover, views), Follow button. Use only the real reel covers from Instagram, never drawn ones. View counts come from the owner; never guess them.
 4. Window "Start here": links to `which-ai/`.
 5. Window "Reel series": links to `claude-master/`.
-6. Instagram and LinkedIn buttons.
-7. "More about me" (folded): Who am I, Why, How.
-8. Buy Me a Coffee, personal Instagram link, copyright, houseboat and boat game.
+6. Window "Find a guide": links to `guides/`, the page with every guide.
+7. Instagram and LinkedIn buttons.
+8. "More about me" (folded): Who am I, Why, How.
+9. Buy Me a Coffee, personal Instagram link, copyright, houseboat and boat game.
 
 When you add, rename or remove something on the home page, update the list in `assets/js/stats.js` and `NAMES` in `tools/home-stats.py` to match.
 
@@ -87,4 +88,4 @@ README.md                  (how to add a guide, swap BASE_URL, deploy on GitHub 
 - Every page works at 320px, 390px and PC width, in all three colour schemes.
 - Lighthouse mobile: Performance ≥ 95, Accessibility ≥ 95.
 - Copy button works and falls back gracefully.
-- No internal absolute URLs except OG tags; nothing public links to `/g/`.
+- No internal absolute URLs except OG tags; no public page except `guides/` links to `/g/`.
