@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
-# Build the public site into _site/. Used by Cloudflare Pages
-# (build command: bash build.sh, output directory: _site) and by the
-# GitHub Pages workflow. No installs: Python standard library only.
+# Rebuild guides/index.html and build the public site into _site/. Used for
+# local checks and by the GitHub Pages workflow. Cloudflare does not run this:
+# it serves the files listed in .assetsignore, so keep the two lists the same.
 set -euo pipefail
 cd "$(dirname "$0")"
 

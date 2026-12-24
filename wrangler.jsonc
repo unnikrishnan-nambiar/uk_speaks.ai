@@ -1,0 +1,11 @@
+{
+  // Cloudflare serves ukspeaks.in from this Worker, straight from this folder
+  // (it does not run build.sh). .assetsignore decides which files are public.
+  "name": "uk-speaks-ai",
+  "compatibility_date": "2026-11-01",
+  "assets": {
+    "directory": ".",
+    // A wrong address shows 404.html, with a real 404 status.
+    "not_found_handling": "404-page"
+  }
+}

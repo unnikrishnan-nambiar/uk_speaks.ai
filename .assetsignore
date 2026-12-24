@@ -1,0 +1,14 @@
+# Cloudflare publishes only what is listed here with a "!".
+# Keep this the same as the list in build.sh.
+/*
+!/index.html
+!/404.html
+!/favicon.svg
+!/favicon-32.png
+!/apple-touch-icon.png
+!/assets
+!/g
+!/which-ai
+!/claude-master
+!/guides
+/g/_template

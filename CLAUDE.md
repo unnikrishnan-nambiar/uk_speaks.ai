@@ -8,7 +8,7 @@ Two things to build:
 The mockups in `design/` show the first, black & white version. They are history: follow the design system below, not them.
 
 ## Hard constraints
-- Plain static HTML/CSS. No frameworks, no build step, no npm. Hosted on **GitHub Pages**.
+- Plain static HTML/CSS. No frameworks, no npm. ukspeaks.in is served by a **Cloudflare** Worker straight from this repo (`wrangler.jsonc`). It does not run `build.sh`: after changing a guide, run it and commit `guides/index.html`. `.assetsignore` lists the public files; add any new public folder there and in `build.sh`.
 - **Mobile-first**: ~95% of traffic is phones, mostly inside Instagram's in-app browser. Design at 390px wide, then let it breathe up to a ~480px centered column. Exception: from 900px the **home page** becomes two columns of panels so wide screens don't look empty; guides stay single-column everywhere (680px wide from 720px screens).
 - Fast on 4G: total home page weight under ~150KB. Little JS: `theme.js` (Jump world button, folding panels), the boat game on tap, `stats.js` + `count.js` (anonymous visit and tap counts, home page only, no cookies), the official Buy Me a Coffee button script (yellow button, approved by the owner), and the owner's Ferry embed script (`api.ferry.ryxai.in/static/embed.js`) on every page. Guides get one tiny script for copy buttons.
 - **Relative links only** for internal links and assets. The site must work at `username.github.io/repo/` today and on a custom domain later.
