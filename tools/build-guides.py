@@ -5,7 +5,7 @@ which-ai/ page, and takes each card's details from the page itself:
   title       <meta property="og:title">
   summary     <meta name="description">
   keyword     the <span class="label keyword"> chip
-  added       the date the page was first committed (git), else today
+  order       newest first, by when the page was first committed (git)
 
 The deploy workflow runs this on every push, so a new guide shows up here
 without editing anything. Run it locally to preview:
@@ -15,10 +15,10 @@ without editing anything. Run it locally to preview:
 Standard library only.
 """
 
-import datetime
 import html
 import re
 import subprocess
+import time
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -43,7 +43,7 @@ def keyword(page):
 
 
 def first_commit(path):
-    """(unix time, date) of the commit that added path, or now if uncommitted."""
+    """Unix time of the commit that added path, or now if uncommitted."""
     try:
         out = subprocess.run(
             ["git", "log", "--diff-filter=A", "--format=%ct", "--", str(path)],
@@ -51,8 +51,7 @@ def first_commit(path):
         ).stdout.split()
     except (OSError, subprocess.CalledProcessError):
         out = []
-    ts = int(out[-1]) if out else int(datetime.datetime.now().timestamp())
-    return ts, datetime.date.fromtimestamp(ts)
+    return int(out[-1]) if out else int(time.time())
 
 
 def collect():
@@ -62,14 +61,12 @@ def collect():
     for path in pages:
         page = path.read_text(encoding="utf-8")
         rel = path.parent.relative_to(ROOT).as_posix() + "/"
-        ts, added = first_commit(path)
         guides.append({
             "path": rel,
             "title": meta(page, "property", "og:title") or path.parent.name,
             "summary": meta(page, "name", "description"),
             "keyword": keyword(page) or "Guide",
-            "ts": ts,
-            "added": added,
+            "ts": first_commit(path),
         })
     guides.sort(key=lambda g: g["ts"], reverse=True)
     return guides
@@ -81,7 +78,6 @@ def card(g, i):
     return f"""      <li class="card guide-item">
         <div class="guide-tags">
           <span class="label keyword">{e(g['keyword'])}</span>
-          <span class="guide-meta">{g['added'].strftime('%-d %b %Y')}</span>
         </div>
         <h2 class="card-link-title"><a href="../{e(g['path'])}">{e(g['title'])}</a></h2>
         <p class="card-text">{e(g['summary'])}</p>

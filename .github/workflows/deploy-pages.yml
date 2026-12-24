@@ -27,7 +27,7 @@ jobs:
     steps:
       - uses: actions/checkout@v4
         with:
-          fetch-depth: 0   # full history: guides/ shows the date each guide was added
+          fetch-depth: 0   # full history: guides/ lists guides newest first
 
       - name: Build the site
         run: bash build.sh
