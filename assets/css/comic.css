@@ -130,7 +130,7 @@ a.win:hover { transform: rotate(-0.8deg); box-shadow: none; } a.win:hover h2 { t
 .home .tagline span { display: block; white-space: nowrap; }
 .home .tagline mark { display: inline-block; margin: 0; padding: 0 0.2em 0.06em; }
 .me { display: flow-root; }
-.pic { float: left; margin: 4px 22px 12px 8px; }
+.pic { float: left; width: 104px; height: 121px; margin: 4px 22px 12px 8px; }
 .home .bio { margin: 0; font-family: "Special Elite", "Courier New", monospace; font-size: 17px; line-height: 1.5; }
-@media (min-width: 900px) { .home .tagline { margin-bottom: 26px; font-size: 64px; } .pic { width: 190px; height: 221px; margin-right: 30px; } .home .bio { font-size: 19px; } }
-@media (max-width: 350px) { .home .tagline { font-size: 37px; } .pic { margin-right: 18px; } .home .bio { font-size: 16px; } }
+@media (min-width: 900px) { .home .tagline { margin-bottom: 26px; font-size: 64px; } .pic { width: 160px; height: 186px; margin-right: 30px; } .home .bio { font-size: 19px; } }
+@media (max-width: 350px) { .home .tagline { font-size: 37px; } .pic { width: 92px; height: 107px; margin-right: 18px; } .home .bio { font-size: 16px; } }
