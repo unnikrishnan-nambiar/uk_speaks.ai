@@ -1,0 +1,10 @@
+{
+  // Cloudflare serves ukspeaks.in from this Worker. build.sh makes _site/ first.
+  "name": "uk-speaks-ai",
+  "compatibility_date": "2026-11-01",
+  "assets": {
+    "directory": "./_site",
+    // A wrong address shows 404.html, with a real 404 status.
+    "not_found_handling": "404-page"
+  }
+}
