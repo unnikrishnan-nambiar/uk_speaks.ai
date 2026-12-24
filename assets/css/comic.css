@@ -1,5 +1,6 @@
 /* uk_speaks.ai — comic worlds. Loads after retro.css.
    Every panel is "printed" with the pink and blue ink slightly out of line. */
+@font-face { font-family: "Special Elite"; font-display: swap; src: url("../fonts/special-elite.woff2") format("woff2"); }
 @font-face { font-family: "Knewave"; font-display: swap; src: url("../fonts/knewave.woff2") format("woff2"); }
 :root, [data-color="sunset"] { --bg: #2b1273; --dot: #45239c; --sky: #190850; --lit: #ffd21f; --page: #fff; --ink: #14072f; --c1: #ffd21f; --c2: #ff5aa5; --c3: #2fd9ff; --p1: #ff2e88; --p2: #12d8ff; --cursor: #ffd21f; --soft: #f1ecff;
   --boat: url("../img/retro/boat-night.png"); --land: url("../img/retro/land-night.png"); --palms: url("../img/retro/palms-night.png"); --ground: url("../img/retro/ground-night.png"); }
@@ -51,11 +52,10 @@ a.win:hover { transform: rotate(-0.8deg); box-shadow: none; } a.win:hover h2 { t
 
 /* Hello */
 .home { padding-top: 26px; }
-.home .tagline { font-size: clamp(27px, 8.4vw, 33px); line-height: 1.1; } .home .tagline mark { background: var(--c1); transform: rotate(-2deg); padding: 0 0.28em 0.1em; margin-top: 4px; }
+.home .tagline mark { background: var(--c1); transform: rotate(-2deg); }
 .pic { width: 122px; height: 142px; border: 0; transform: rotate(-3deg); box-shadow: 0 0 0 4px var(--ink), -7px 7px 0 3px var(--p1), 7px -5px 0 3px var(--p2); margin: 6px 4px 8px 6px; }
 .pic s { display: none; }
-.pic div { background-size: auto 138%; background-position: 50% 40%; }
-.pic::after { content: ""; position: absolute; inset: 0; background: radial-gradient(var(--p1) 2.2px, transparent 2.5px) 0 0 / 8px 8px; -webkit-mask: linear-gradient(35deg, #000 6%, transparent 46%); mask: linear-gradient(35deg, #000 6%, transparent 46%); mix-blend-mode: multiply; }
+.pic div { background: url("../img/portrait.webp") 50% 50% / cover; }
 
 /* Reels */
 .reel-grid { gap: 5px; margin: 4px -9px 0; padding: 0; background: none; }
@@ -92,22 +92,20 @@ a.win:hover { transform: rotate(-0.8deg); box-shadow: none; } a.win:hover h2 { t
 @media (min-width: 900px) {
   .logo { font-size: 104px; text-shadow: -7px 5px 0 var(--p1), 7px -4px 0 var(--p2); } .byline { padding: 6px 12px; flex: none; margin: 0 auto 12px 0; }
   .home { padding-top: 48px; } .desk { gap: 48px 44px; margin-top: 44px; }
-  .hello { padding: 30px; } .hello .bar { margin: -46px 0 14px -30px; } .pic { width: 230px; height: 270px; } .home .tagline { font-size: 42px; }
+  .hello { padding: 30px; } .hello .bar { margin: -46px 0 14px -30px; }
   .win h2 { font-size: 31px; } .guide-title { font-size: 56px; } .color-btn { font-size: 20px; padding: 0 18px; min-height: 52px; }
 }
 @media (max-width: 350px) { .guide .topbar .color-btn { font-size: 15px; } .guide .brand { font-size: 23px; } .pic { width: 100px; height: 118px; } .guide-title { font-size: 33px; } .me { gap: 14px; } }
 @media (prefers-reduced-motion: reduce) { .logo { animation: none; } .jump { display: none; } }
 .guide-title .underline { background: linear-gradient(var(--c2), var(--c2)) 0 100% / 100% 74% no-repeat; padding: 0 0.18em; }
 @keyframes cur { 50% { opacity: 0.4; } }
-.pic::after { -webkit-mask: linear-gradient(35deg, #000 4%, transparent 32%); mask: linear-gradient(35deg, #000 4%, transparent 32%); }
 .home .social { gap: 22px; }
 @media (min-width: 900px) { .desk { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); } }
 @media (max-width: 350px) { .views { font-size: 13px; padding: 3px 5px; }
-  .ig-face { width: 38px; height: 38px; } .ig-top { font-size: 15.5px; } .follow { padding: 0 14px; } .btn { font-size: 17px; padding: 0 2px; gap: 6px; } .home .tagline { font-size: 25px; }
+  .ig-face { width: 38px; height: 38px; } .ig-top { font-size: 15.5px; } .follow { padding: 0 14px; } .btn { font-size: 17px; padding: 0 2px; gap: 6px; }
 }
-@media (min-width: 900px) { .me { gap: 34px; } .home-top .logo { margin-right: 14px; } }
-@media (min-width: 900px) { .me { gap: 34px; } .home-top .logo { margin-right: 14px; } }
-.home .tagline mark { white-space: nowrap; } @media (min-width: 900px) { .home .tagline { font-size: 37px; } }
+@media (min-width: 900px) { .home-top .logo { margin-right: 14px; } }
+.home .tagline mark { white-space: nowrap; }
 
 /* Whole words only in caption boxes, and room for a box inside another box. */
 .guide-title { font-size: 37px; }
@@ -126,3 +124,13 @@ a.win:hover { transform: rotate(-0.8deg); box-shadow: none; } a.win:hover h2 { t
 @media (max-width: 350px) { .prompt .bar { flex-wrap: wrap; } .prompt .bar .label { flex: 1 0 100%; padding-bottom: 0; } }
 /* Home: "Find a guide" runs across both columns on wide screens. */
 @media (min-width: 900px) { .win.find, .win.built { grid-row: 3; } .win.find { grid-column: 1; } .win.built { grid-column: 2; } .desk .social, .more { grid-row: 4; } }
+
+/* Hello panel: big title across the top, typewriter words flowing around the photo. */
+.home .tagline { margin: 0 0 20px; font-size: clamp(38px, 12.6vw, 56px); line-height: 1.08; }
+.home .tagline span { display: block; white-space: nowrap; }
+.home .tagline mark { display: inline-block; margin: 0; padding: 0 0.2em 0.06em; }
+.me { display: flow-root; }
+.pic { float: left; margin: 4px 22px 12px 8px; }
+.home .bio { margin: 0; font-family: "Special Elite", "Courier New", monospace; font-size: 17px; line-height: 1.5; }
+@media (min-width: 900px) { .home .tagline { margin-bottom: 26px; font-size: 64px; } .pic { width: 190px; height: 221px; margin-right: 30px; } .home .bio { font-size: 19px; } }
+@media (max-width: 350px) { .home .tagline { font-size: 37px; } .pic { margin-right: 18px; } .home .bio { font-size: 16px; } }

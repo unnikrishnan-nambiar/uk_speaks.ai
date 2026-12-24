@@ -18,7 +18,7 @@ The mockups in `design/` show the first, black & white version. They are history
 The owner chose a bold comic-book look: a page printed slightly out of line, in one of three "worlds". **Never name or show any film, its characters, logos or webs, in pages, code comments or commits.** CSS loads in this order: `site.css` (base), `retro.css` (layout and components), `comic.css` (the look). Change the look in `comic.css`.
 - Three worlds on `<html data-color="sunset|bright|night">` = Neon (default), Pop, Monsoon, picked with the **Jump world** button (`theme.js`, remembered per device). Always use the variables (`--bg --page --ink --c1 --c2 --c3 --p1 --p2 --soft`), never fixed colours, and check all three.
 - Every card is a slanted panel drawn behind the text (`::before`/`::after`, so text is never clipped) with pink and blue ink peeking out. A `.label` that is the first child of a `.card` becomes a tilted caption box, and guide panels get a working "–" fold button. No fake buttons that do nothing.
-- Type: **Knewave** for the wordmark, titles, caption boxes and home buttons. **Inter Tight** (500, 800) for everything people read. Body text at least 16px. Never let a caption box split a word.
+- Type: **Knewave** for the wordmark, titles, caption boxes and home buttons. **Inter Tight** (500, 800) for everything people read, except the home page bio (Special Elite, asked for by the owner). Body text at least 16px. Never let a caption box split a word.
 - A city hangs upside down from the top and stands at the bottom (`assets/img/city.svg`, `city-lights.svg`). The `<div class="lights">` right after `<body>` is part of it.
 - The "_" in uk_speaks.ai is a blinking cursor.
 - The pixel houseboat (kettuvallam) scene closes every page; the boat sails right to left. Art is in `assets/img/retro/`, drawn at 1 pixel = 3 screen pixels. The boat game (`game.js`) is on the home page only and loads when someone taps Play.
@@ -28,7 +28,7 @@ The owner chose a bold comic-book look: a page printed slightly out of line, in 
 
 ## Home page (`index.html`), top to bottom
 1. `uk_speaks.ai`, `by Unnikrishnan Nambiar`, Jump world button.
-2. Window "Hello": photo, `Practical AI for daily life`, bio.
+2. Window "Hello": `Practical AI for daily life` big across the top, then the photo (`assets/img/portrait.webp`) with the bio flowing around it in a typewriter font (Special Elite, bio only).
 3. Window "Most watched reels": top 3 reels in an Instagram-style grid (cover, views), Follow button. Use only the real reel covers from Instagram, never drawn ones. View counts come from the owner; never guess them.
 4. Window "I built this": links to Septagon (`https://septagon-tools.pages.dev/`), the owner's free file tools site. Say "over 200 tools", not an exact count, because it keeps growing.
 5. Window "Start here": links to `which-ai/`.
