@@ -34,6 +34,7 @@
     ['.reel-grid a[href*="Dfy3qdnSVMq"]', 'Reel: WiFi'],
     ['.reels .follow', 'Follow button'],
     ['.ig-note a', 'See all reels'],
+    ['.built', 'Septagon'],
     ['a[href="which-ai/"]', 'Which AI should I use'],
     ['a[href="claude-master/"]', 'Claude Master'],
     ['a[href="guides/"]', 'Find a guide'],

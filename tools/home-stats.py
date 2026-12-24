@@ -22,7 +22,7 @@ import urllib.request
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 IST = dt.timezone(dt.timedelta(hours=5, minutes=30))
 NAMES = ["Hello", "Reel: English", "Reel: PIN", "Reel: WiFi", "Follow button", "See all reels",
-         "Which AI should I use", "Claude Master", "Find a guide", "Instagram", "LinkedIn",
+         "Septagon", "Which AI should I use", "Claude Master", "Find a guide", "Instagram", "LinkedIn",
          "More about me", "Buy Me a Coffee", "Personal Instagram", "Boat game"]
 
 

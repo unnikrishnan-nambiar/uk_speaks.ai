@@ -30,12 +30,13 @@ The owner chose a bold comic-book look: a page printed slightly out of line, in 
 1. `uk_speaks.ai`, `by Unnikrishnan Nambiar`, Jump world button.
 2. Window "Hello": photo, `Practical AI for daily life`, bio.
 3. Window "Most watched reels": top 3 reels in an Instagram-style grid (cover, views), Follow button. Use only the real reel covers from Instagram, never drawn ones. View counts come from the owner; never guess them.
-4. Window "Start here": links to `which-ai/`.
-5. Window "Reel series": links to `claude-master/`.
-6. Window "Find a guide": links to `guides/`, the page with every guide.
-7. Instagram and LinkedIn buttons.
-8. "More about me" (folded): Who am I, Why, How.
-9. Buy Me a Coffee, personal Instagram link, copyright, houseboat and boat game.
+4. Window "I built this": links to Septagon (`https://septagon-tools.pages.dev/`), the owner's free file tools site. Say "over 200 tools", not an exact count, because it keeps growing.
+5. Window "Start here": links to `which-ai/`.
+6. Window "Reel series": links to `claude-master/`.
+7. Window "Find a guide": links to `guides/`, the page with every guide.
+8. Instagram and LinkedIn buttons.
+9. "More about me" (folded): Who am I, Why, How.
+10. Buy Me a Coffee, personal Instagram link, copyright, houseboat and boat game.
 
 When you add, rename or remove something on the home page, update the list in `assets/js/stats.js` and `NAMES` in `tools/home-stats.py` to match.
 
